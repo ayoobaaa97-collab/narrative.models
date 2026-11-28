@@ -111,7 +111,7 @@ Each record's primary action link was fetched from the public Telegram web previ
 - The classifier passes its self-tests on all 10 cases, including the four tricky ones.
 
 ## 6. Still needs the owner
-- **GitHub:** `ayoobaaa/narrative.models` is public and **empty**, and `gh` is not signed in on this PC, so nothing was pushed and no Pages URL exists yet. To publish: push this repository, then in Settings → Pages set the source to **GitHub Actions**. A live URL will only be reported after it is verified.
+- **GitHub (update, release 1.1):** published to **ayoobaaa97-collab/narrative.models** and live at https://ayoobaaa97-collab.github.io/narrative.models/. The owner account was not signed in on this PC. See docs/RELEASE_1.1.md. Original note: `ayoobaaa/narrative.models` is public and **empty**, and `gh` is not signed in on this PC, so nothing was pushed and no Pages URL exists yet. To publish: push this repository, then in Settings → Pages set the source to **GitHub Actions**. A live URL will only be reported after it is verified.
 - **Production publisher:** the existing ChatGPT-hosted site and its Sunday task were not changed. Decide whether this repository becomes the single publisher (`docs/WEEKLY_UPDATE.md`).
 - **Code signing:** a studio certificate is needed for a signed build (`release.ps1 -CertificateThumbprint`).
 - **Physical staff PC under a standard (non-admin) account:** install and test there. Also check high-contrast mode and screen-reader passes, and the interactive "erase workspace?" uninstall prompt (the logic is in `installer/NarrativeModels.iss` but was not clicked through here).

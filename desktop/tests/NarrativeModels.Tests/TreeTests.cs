@@ -58,3 +58,18 @@ public class TreeTests
     [InlineData(null, "medium")]
     public void CardSizesMapOldDensityValues(string? stored, string expected) => Assert.Equal(expected, WorkspaceStore.NormaliseDensity(stored));
 }
+
+public class SettingsTests
+{
+    [Fact]
+    public void LegacyDefaultReleaseUrlMovesToCurrentPublisherButCustomUrlIsKept()
+    {
+        var dir = Fixtures.TempDir("settings");
+        var legacy = Path.Combine(dir, "a.json");
+        File.WriteAllText(legacy, "{\"ReleaseUrl\":\"https://narrative-model-library-trial.yobyob97.chatgpt.site/desktop-release.json\"}");
+        Assert.Equal(AppSettings.DefaultReleaseUrl, AppSettings.Load(legacy).ReleaseUrl);
+        var custom = Path.Combine(dir, "b.json");
+        File.WriteAllText(custom, "{\"ReleaseUrl\":\"https://studio.example/desktop-release.json\"}");
+        Assert.Equal("https://studio.example/desktop-release.json", AppSettings.Load(custom).ReleaseUrl);
+    }
+}
