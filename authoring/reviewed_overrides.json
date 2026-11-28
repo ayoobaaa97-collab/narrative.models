@@ -1,0 +1,2763 @@
+{
+  "reviewedAt": "2026-11-14T13:45:29.792196+00:00",
+  "scope": "141 original Nook records missing model IDs, from the 335-photo November11 export. All 6 contact sheets visually inspected. No source URLs, names or model IDs invented. Raw exports unchanged. Review classifies preview subject only; does not establish file format, archive contents, source licensing or present availability.",
+  "summary": {
+    "reviewed": 141,
+    "fullScenes": 58,
+    "individualModels": 13,
+    "excluded": 70
+  },
+  "models": {
+    "ch2549271708-m4": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Actual exported resource-preview photo visually inspected; exact course title retained from source caption",
+      "reason": "Visual review: The actual cover visibly reads ANIMATION TRAINING and mentions 3DS MAX, Corona and V-Ray. It also says by Black Balance; the source caption calls it ArchViz Artist. Retain the exact source title and flag this visible attribution mismatch for review.",
+      "type": "Unclassified",
+      "assetType": "course",
+      "category": "Courses",
+      "subcategory": "3ds Max / animation / Corona / V-Ray",
+      "room": [],
+      "previewScope": "unknown",
+      "classificationConfidence": "medium",
+      "attributionReviewRequired": true,
+      "attributionReviewNote": "The actual cover visibly reads ANIMATION TRAINING and mentions 3DS MAX, Corona and V-Ray. It also says by Black Balance; the source caption calls it ArchViz Artist. Retain the exact source title and flag this visible attribution mismatch for review."
+    },
+    "ch2549271708-m10": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 1,
+      "decision": "include",
+      "type": "Individual model",
+      "category": "Other",
+      "reason": "Visual review: individual object, furnishing collection, plant or furniture composition preview; not a complete room scene."
+    },
+    "ch2549271708-m11": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 2,
+      "decision": "include",
+      "type": "Individual model",
+      "category": "Other",
+      "reason": "Visual review: individual object, furnishing collection, plant or furniture composition preview; not a complete room scene."
+    },
+    "ch2549271708-m12": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 3,
+      "decision": "include",
+      "type": "Individual model",
+      "category": "Other",
+      "reason": "Visual review: individual object, furnishing collection, plant or furniture composition preview; not a complete room scene."
+    },
+    "ch2549271708-m13": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 4,
+      "decision": "include",
+      "type": "Individual model",
+      "category": "Other",
+      "reason": "Visual review: individual object, furnishing collection, plant or furniture composition preview; not a complete room scene."
+    },
+    "ch2549271708-m15": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Actual exported resource-preview photo visually inspected; exact course title retained from source caption",
+      "reason": "Visual review: The actual cover visibly reads 3D+AI MASTERCLASS over an architectural visualization. This agrees with the masterclass subject in the source caption; CommonPoint attribution comes from the caption, not visible cover text.",
+      "type": "Unclassified",
+      "assetType": "course",
+      "category": "Courses",
+      "subcategory": "3D and AI visualization workflow",
+      "room": [],
+      "previewScope": "unknown",
+      "classificationConfidence": "high",
+      "attributionReviewRequired": false,
+      "attributionReviewNote": null
+    },
+    "ch2549271708-m24": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 6,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m28": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 7,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m29": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 8,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m32": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Actual exported resource-preview photo visually inspected; exact course title retained from source caption",
+      "reason": "Visual review: The actual source photo is a rendered courtyard/patio training image. It has no readable course title; the exact course name is established by the accompanying exported caption, not inferred from the image.",
+      "type": "Unclassified",
+      "assetType": "course",
+      "category": "Courses",
+      "subcategory": "3ds Max fundamentals",
+      "room": [],
+      "previewScope": "unknown",
+      "classificationConfidence": "medium",
+      "attributionReviewRequired": false,
+      "attributionReviewNote": null
+    },
+    "ch2549271708-m39": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 10,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m42": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 11,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m43": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual audit of the actual retained preview",
+      "reason": "Visual review: This image shows a close-up bedside table, headphones and part of a bed. The frame does not establish a complete room. Distinguish preview scope from any parent scene archive instead of treating this image as independently proven full-scene coverage.",
+      "type": "Unclassified",
+      "assetType": "unknown",
+      "category": "Scene Details",
+      "subcategory": "Bedside table vignette",
+      "room": [
+        "Bedroom"
+      ],
+      "collection": false,
+      "previewScope": "detail",
+      "classificationConfidence": "medium",
+      "archiveContentsVerified": false
+    },
+    "ch2549271708-m44": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 13,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m138": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Actual exported resource-preview photo visually inspected; exact course title retained from source caption",
+      "reason": "Visual review: The actual source photo shows a forest cabin with the Twinmotion logo. The specific 2025 Masterclass title comes from the exported caption; it is not independently readable on the cover.",
+      "type": "Unclassified",
+      "assetType": "course",
+      "category": "Courses",
+      "subcategory": "Twinmotion visualization",
+      "room": [],
+      "previewScope": "unknown",
+      "classificationConfidence": "medium",
+      "attributionReviewRequired": false,
+      "attributionReviewNote": null
+    },
+    "ch2549271708-m144": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 15,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m145": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 16,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m146": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 17,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m147": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 18,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m148": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 19,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m149": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 20,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m150": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 21,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m151": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 22,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m152": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 23,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m153": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 24,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m154": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 25,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m155": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 26,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m156": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 27,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m157": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 28,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Educational architecture infographic; not a downloadable model preview"
+    },
+    "ch2549271708-m158": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 29,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Educational architecture infographic; not a downloadable model preview"
+    },
+    "ch2549271708-m159": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 30,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Educational architecture infographic; not a downloadable model preview"
+    },
+    "ch2549271708-m160": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 31,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Educational architecture infographic; not a downloadable model preview"
+    },
+    "ch2549271708-m161": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 32,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Educational architecture infographic; not a downloadable model preview"
+    },
+    "ch2549271708-m162": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 33,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m163": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 34,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Editorial textile/product photography, including detail shots; no model preview evidence"
+    },
+    "ch2549271708-m164": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 35,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Editorial textile/product photography, including detail shots; no model preview evidence"
+    },
+    "ch2549271708-m165": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 36,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Editorial textile/product photography, including detail shots; no model preview evidence"
+    },
+    "ch2549271708-m166": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 37,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Editorial textile/product photography, including detail shots; no model preview evidence"
+    },
+    "ch2549271708-m167": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 38,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Educational architecture infographic; not a downloadable model preview"
+    },
+    "ch2549271708-m168": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 39,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Educational architecture infographic; not a downloadable model preview"
+    },
+    "ch2549271708-m169": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 40,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Educational architecture infographic; not a downloadable model preview"
+    },
+    "ch2549271708-m170": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 41,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Educational architecture infographic; not a downloadable model preview"
+    },
+    "ch2549271708-m171": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 42,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Educational architecture infographic; not a downloadable model preview"
+    },
+    "ch2549271708-m172": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 43,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Educational architecture infographic; not a downloadable model preview"
+    },
+    "ch2549271708-m173": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 44,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Educational architecture infographic; not a downloadable model preview"
+    },
+    "ch2549271708-m174": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 45,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Educational architecture infographic; not a downloadable model preview"
+    },
+    "ch2549271708-m175": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 46,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Educational architecture infographic; not a downloadable model preview"
+    },
+    "ch2549271708-m176": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 47,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Educational architecture infographic; not a downloadable model preview"
+    },
+    "ch2549271708-m177": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 48,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m178": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 49,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m182": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 50,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m183": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 51,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m184": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 52,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m198": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Actual exported resource-preview photo visually inspected; exact course title retained from source caption",
+      "reason": "Visual review: The actual cover shows a 3ds Max logo, architectural villa model and instructor portrait. This matches the source caption topic, while the exact Masterclass title comes from that caption.",
+      "type": "Unclassified",
+      "assetType": "course",
+      "category": "Courses",
+      "subcategory": "3ds Max architectural modeling",
+      "room": [],
+      "previewScope": "unknown",
+      "classificationConfidence": "high",
+      "attributionReviewRequired": false,
+      "attributionReviewNote": null
+    },
+    "ch2549271708-m203": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 54,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Architectural project news/editorial render; no model download evidence"
+    },
+    "ch2549271708-m204": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 55,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Architectural project news/editorial render; no model download evidence"
+    },
+    "ch2549271708-m205": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 56,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Architectural project news/editorial render; no model download evidence"
+    },
+    "ch2549271708-m206": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 57,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Architectural project news/editorial render; no model download evidence"
+    },
+    "ch2549271708-m207": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 58,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Architectural project news/editorial render; no model download evidence"
+    },
+    "ch2549271708-m208": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 59,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Architectural project news/editorial render; no model download evidence"
+    },
+    "ch2549271708-m209": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 60,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Architectural project news/editorial render; no model download evidence"
+    },
+    "ch2549271708-m210": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 61,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Architectural project news/editorial render; no model download evidence"
+    },
+    "ch2549271708-m211": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 62,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Architectural project news/editorial render; no model download evidence"
+    },
+    "ch2549271708-m212": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 63,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m215": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 64,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m218": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 65,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m220": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 66,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m221": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 67,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m222": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 68,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m230": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 69,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m231": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 70,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m232": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 71,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m233": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 72,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m234": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 73,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m235": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 74,
+      "decision": "include",
+      "type": "Individual model",
+      "category": "Decor",
+      "reason": "Visual review: individual object, furnishing collection, plant or furniture composition preview; not a complete room scene."
+    },
+    "ch2549271708-m236": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 75,
+      "decision": "include",
+      "type": "Individual model",
+      "category": "Chairs",
+      "reason": "Visual review: individual object, furnishing collection, plant or furniture composition preview; not a complete room scene."
+    },
+    "ch2549271708-m237": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 76,
+      "decision": "include",
+      "type": "Individual model",
+      "category": "Plants",
+      "reason": "Visual review: individual object, furnishing collection, plant or furniture composition preview; not a complete room scene."
+    },
+    "ch2549271708-m246": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 77,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m253": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 78,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m254": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 79,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m256": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 80,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m258": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 81,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m260": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 82,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m264": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 83,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m266": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 84,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m269": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 85,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m271": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 86,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m273": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 87,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m276": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 88,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m278": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 89,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m281": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 90,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m285": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 91,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m288": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 92,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m290": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 93,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m293": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 94,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m296": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 95,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m298": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 96,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m300": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 97,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m304": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 98,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m310": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 99,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m313": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 100,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m316": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 101,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Social-media logo; not a model preview"
+    },
+    "ch2549271708-m318": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 102,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Training/course/AI lesson promotion"
+    },
+    "ch2549271708-m359": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 103,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m360": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 104,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m361": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 105,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m362": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 106,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m373": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 107,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m374": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 108,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m375": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 109,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m376": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 110,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m377": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 111,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m378": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual audit of the actual retained preview",
+      "reason": "Visual review: The frame is a close-up armchair/bed corner rather than a whole room. It may belong to a bedroom scene; retain its source association and mark archive scope unverified rather than relabel it as a separate downloadable armchair.",
+      "type": "Unclassified",
+      "assetType": "unknown",
+      "category": "Scene Details",
+      "subcategory": "Armchair and bedside corner",
+      "room": [
+        "Bedroom"
+      ],
+      "collection": false,
+      "previewScope": "detail",
+      "classificationConfidence": "medium",
+      "archiveContentsVerified": false
+    },
+    "ch2549271708-m379": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 113,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m470": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 114,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Congratulatory real-dog photo; not a 3D preview"
+    },
+    "ch2549271708-m471": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 115,
+      "decision": "include",
+      "type": "Individual model",
+      "category": "Other",
+      "reason": "Visual review: individual object, furnishing collection, plant or furniture composition preview; not a complete room scene."
+    },
+    "ch2549271708-m481": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 116,
+      "decision": "include",
+      "type": "Individual model",
+      "category": "Plants",
+      "reason": "Visual review: individual object, furnishing collection, plant or furniture composition preview; not a complete room scene."
+    },
+    "ch2549271708-m501": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 117,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m502": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 118,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m503": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 119,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m523": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 120,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Support/donation promotional graphic"
+    },
+    "ch2549271708-m554": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 121,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Support/donation promotional graphic"
+    },
+    "ch2549271708-m563": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 122,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m564": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 123,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m565": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 124,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m566": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 125,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m567": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 126,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m568": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 127,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m569": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 128,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m753": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 129,
+      "decision": "include",
+      "type": "Individual model",
+      "category": "Plants",
+      "reason": "Visual review: individual object, furnishing collection, plant or furniture composition preview; not a complete room scene."
+    },
+    "ch2549271708-m754": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 130,
+      "decision": "include",
+      "type": "Individual model",
+      "category": "Plants",
+      "reason": "Visual review: individual object, furnishing collection, plant or furniture composition preview; not a complete room scene."
+    },
+    "ch2549271708-m755": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 131,
+      "decision": "include",
+      "type": "Individual model",
+      "category": "Plants",
+      "reason": "Visual review: individual object, furnishing collection, plant or furniture composition preview; not a complete room scene."
+    },
+    "ch2549271708-m756": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 132,
+      "decision": "include",
+      "type": "Individual model",
+      "category": "Plants",
+      "reason": "Visual review: individual object, furnishing collection, plant or furniture composition preview; not a complete room scene."
+    },
+    "ch2549271708-m758": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 133,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m759": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 134,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m760": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 135,
+      "decision": "include",
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: furnished interior room or architectural exterior scene preview. Archive completeness and download availability remain unverified."
+    },
+    "ch2549271708-m797": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 136,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Trading-signal advertisement; not a model preview"
+    },
+    "ch2549271708-m798": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 137,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Trading-signal advertisement; not a model preview"
+    },
+    "ch2549271708-m799": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 138,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Trading-signal advertisement; not a model preview"
+    },
+    "ch2549271708-m800": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 139,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Trading-signal advertisement; not a model preview"
+    },
+    "ch2549271708-m801": {
+      "reviewed": true,
+      "reviewBasis": "Contact-sheet visual inspection of actual exported photo",
+      "reviewIndex": 140,
+      "decision": "exclude",
+      "exclude": true,
+      "reason": "Visual review: Trading-signal advertisement; not a model preview"
+    },
+    "ch1735349118-m5": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        5
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "ch1735349118-m161": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        161
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "ch1735349118-m163": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        1776
+      ],
+      "type": "Unclassified",
+      "category": "Other",
+      "reason": "Visual review: detail or minimal wall/floor preview is insufficient to establish a complete scene",
+      "previewScope": "detail",
+      "assetType": "unknown"
+    },
+    "ch1735349118-m536": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        536
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "ch1735349118-m706": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        706
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "ch1735349118-m803": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        803
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "ch1735349118-m1020": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        1020
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "ch1735349118-m1133": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        1133
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "ch1735349118-m1231": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        1231
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "ch1735349118-m1400": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        1400
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "ch1735349118-m1469": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        1469
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "ch1735349118-m1544": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        1544
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "ch1735349118-m1631": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        1631
+      ],
+      "type": "Unclassified",
+      "category": "Other",
+      "reason": "Visual review: detail or minimal wall/floor preview is insufficient to establish a complete scene",
+      "previewScope": "detail",
+      "assetType": "unknown"
+    },
+    "ch1735349118-m1702": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        1702
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "ch1735349118-m2021": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        2021
+      ],
+      "type": "Unclassified",
+      "category": "Other",
+      "reason": "Visual review: detail or minimal wall/floor preview is insufficient to establish a complete scene",
+      "previewScope": "detail",
+      "assetType": "unknown"
+    },
+    "ch1735349118-m2180": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        2180
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "ch1735349118-m2373": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        2373
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "ch1735349118-m2561": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        2561
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "ch1735349118-m2678": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        2678
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "ch1735349118-m2860": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        2860
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "ch1735349118-m2979": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        2979
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "ch1735349118-m3228": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        3228
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "ch1735349118-m3413": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        3413
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "ch1735349118-m3633": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual inspection of actual captionless source-photo sample; applies only to the listed source posts",
+      "reviewedSourcePosts": [
+        3633
+      ],
+      "type": "Full scene",
+      "category": "Full scenes",
+      "reason": "Visual review: visible furnished interior/exterior scene"
+    },
+    "5919983.6564735e200e7": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual audit of the actual retained preview",
+      "reason": "Visual review: The actual preview shows two upholstered bed variants on a white background. No plant is the subject; Plants is a clear category error.",
+      "type": "Individual model",
+      "assetType": "model",
+      "category": "Beds",
+      "subcategory": "Upholstered bed",
+      "room": [
+        "Bedroom"
+      ],
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "classificationConfidence": "high",
+      "archiveContentsVerified": false
+    },
+    "3868348.61c3065e4ecba": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual audit of the actual retained preview",
+      "reason": "Visual review: The preview isolates a fitted kitchen installation with cabinetry, appliances and island; it is a furnishing set, not an unclassified item or a complete furnished room.",
+      "type": "Individual model",
+      "assetType": "model",
+      "category": "Kitchen",
+      "subcategory": "Fitted cabinetry and island",
+      "room": [
+        "Kitchen"
+      ],
+      "collection": true,
+      "previewScope": "collection",
+      "classificationConfidence": "high",
+      "archiveContentsVerified": false
+    },
+    "ch1495206648-m198": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual audit of the actual retained preview",
+      "reason": "Visual review: The actual preview contains three refrigerator variants. Kitchen is only a room/location, while Appliances > Refrigerators identifies the product.",
+      "type": "Individual model",
+      "assetType": "model",
+      "category": "Appliances",
+      "subcategory": "Refrigerator variants",
+      "room": [
+        "Kitchen"
+      ],
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "classificationConfidence": "high",
+      "archiveContentsVerified": false
+    },
+    "ch1495206648-m228": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual audit of the actual retained preview",
+      "reason": "Visual review: The actual preview shows two inset sink/drainer variants, with taps. This is a sink asset preview rather than an unclassified kitchen or full room.",
+      "type": "Individual model",
+      "assetType": "model",
+      "category": "Fixtures",
+      "subcategory": "Kitchen sinks",
+      "room": [
+        "Kitchen"
+      ],
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "classificationConfidence": "high",
+      "archiveContentsVerified": false
+    },
+    "ch1495206648-m314": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual audit of the actual retained preview",
+      "reason": "Visual review: The image shows vegetables, food, a grocery bag and bottles. Classify the assets as food/grocery props, using Kitchen only as the intended room.",
+      "type": "Individual model",
+      "assetType": "model",
+      "category": "Decor",
+      "subcategory": "Food and groceries",
+      "room": [
+        "Kitchen"
+      ],
+      "collection": true,
+      "previewScope": "collection",
+      "classificationConfidence": "high",
+      "archiveContentsVerified": false
+    },
+    "ch1495206648-m393": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual audit of the actual retained preview",
+      "reason": "Visual review: The image shows plates, cutlery, glassware and serving pieces arranged as a dining set. These are tableware props; Kitchen is not an asset category.",
+      "type": "Individual model",
+      "assetType": "model",
+      "category": "Decor",
+      "subcategory": "Tableware and place settings",
+      "room": [
+        "Dining Room"
+      ],
+      "collection": true,
+      "previewScope": "collection",
+      "classificationConfidence": "high",
+      "archiveContentsVerified": false
+    },
+    "ch1735349118-m466": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual audit of the actual retained preview",
+      "reason": "Visual review: The preview visibly includes room envelope, built-in kitchen, dining table, lighting and foreground living furniture. Its caption also names a living room and kitchen; this supports a room-scene browsing classification rather than Unclassified/Kitchen. The archive has not been opened.",
+      "type": "Full scene",
+      "assetType": "scene",
+      "category": "Full scenes",
+      "subcategory": "Open-plan living, dining and kitchen",
+      "room": [
+        "Living Room",
+        "Dining Room",
+        "Kitchen"
+      ],
+      "collection": false,
+      "previewScope": "whole_scene",
+      "classificationConfidence": "high",
+      "archiveContentsVerified": false
+    },
+    "7595074.67ffad9d821d0": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved visual audit of the actual retained preview",
+      "reason": "Visual review: The model is isolated against a white background and contains cabinets and an island, without a complete room envelope. Treat it as a kitchen furniture set, not a full-scene asset; archive contents remain unverified.",
+      "type": "Individual model",
+      "assetType": "model",
+      "category": "Kitchen",
+      "subcategory": "Fitted cabinetry and island",
+      "room": [
+        "Kitchen"
+      ],
+      "collection": true,
+      "previewScope": "collection",
+      "classificationConfidence": "high",
+      "archiveContentsVerified": false
+    },
+    "ch1735349118-m146": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Actual retained photo inspected in the approved classification audit contact sheet",
+      "reason": "Visual review: the preview shows a furnished living room; Model lighting is rendering metadata, not a lighting product. Archive scope is unverified.",
+      "type": "Full scene",
+      "assetType": "scene",
+      "category": "Full scenes",
+      "subcategory": "Living Room scene",
+      "room": [
+        "Living Room"
+      ],
+      "previewScope": "whole_scene",
+      "classificationConfidence": "high"
+    },
+    "ch1735349118-m705": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Actual retained photo inspected in the approved classification audit contact sheet",
+      "reason": "Visual review: the preview shows a furnished living room; Model lighting is rendering metadata, not a lighting product. Archive scope is unverified.",
+      "type": "Full scene",
+      "assetType": "scene",
+      "category": "Full scenes",
+      "subcategory": "Living Room scene",
+      "room": [
+        "Living Room"
+      ],
+      "previewScope": "whole_scene",
+      "classificationConfidence": "high"
+    },
+    "ch1735349118-m725": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Actual retained photo inspected in the approved classification audit contact sheet",
+      "reason": "Visual review: the preview shows a furnished dining room; Model lighting is rendering metadata, not a lighting product. Archive scope is unverified.",
+      "type": "Full scene",
+      "assetType": "scene",
+      "category": "Full scenes",
+      "subcategory": "Dining Room scene",
+      "room": [
+        "Dining Room"
+      ],
+      "previewScope": "whole_scene",
+      "classificationConfidence": "high"
+    },
+    "ch1735349118-m334": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Actual retained photo inspected in the approved classification audit contact sheet",
+      "reason": "Visual review: the preview shows a furnished bedroom; Model lighting is rendering metadata, not a lighting product. Archive scope is unverified.",
+      "type": "Full scene",
+      "assetType": "scene",
+      "category": "Full scenes",
+      "subcategory": "Bedroom scene",
+      "room": [
+        "Bedroom"
+      ],
+      "previewScope": "whole_scene",
+      "classificationConfidence": "high"
+    },
+    "3256062.601b457f757f8": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved actual-image comparison and original Telegram caption/link audit",
+      "reason": "Visual review: Wall-hung washbasins preview. A different visible product repeats the same claimed model ID; identity remains conflicted.",
+      "type": "Individual model",
+      "assetType": "model",
+      "category": "Fixtures",
+      "subcategory": "Wall-hung washbasins",
+      "room": [
+        "Bathroom"
+      ],
+      "previewScope": "isolated_asset",
+      "collection": false,
+      "classificationConfidence": "high"
+    },
+    "ch2549271708-m371": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved actual-image comparison and original Telegram caption/link audit",
+      "reason": "Visual review: Ceiling lights preview. A different visible product repeats the same claimed model ID; identity remains conflicted.",
+      "type": "Individual model",
+      "assetType": "model",
+      "category": "Lighting",
+      "subcategory": "Ceiling lights",
+      "room": [],
+      "previewScope": "isolated_asset",
+      "collection": false,
+      "classificationConfidence": "high"
+    },
+    "3024476.5f5aabad33136": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved actual-image comparison and original Telegram caption/link audit",
+      "reason": "Visual review: Upholstered chair preview. A different visible product repeats the same claimed model ID; identity remains conflicted.",
+      "type": "Individual model",
+      "assetType": "model",
+      "category": "Chairs",
+      "subcategory": "Upholstered chair",
+      "room": [],
+      "previewScope": "isolated_asset",
+      "collection": false,
+      "classificationConfidence": "high"
+    },
+    "ch2549271708-m400": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved actual-image comparison and original Telegram caption/link audit",
+      "reason": "Visual review: Sofa collection preview. A different visible product repeats the same claimed model ID; identity remains conflicted.",
+      "type": "Individual model",
+      "assetType": "model",
+      "category": "Sofas",
+      "subcategory": "Sofa collection",
+      "room": [
+        "Living Room"
+      ],
+      "previewScope": "collection",
+      "collection": true,
+      "classificationConfidence": "high"
+    },
+    "5071483.641dc61eb67d6": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved actual-image comparison and original Telegram caption/link audit",
+      "reason": "Visual review: Entrance door preview. A different visible product repeats the same claimed model ID; identity remains conflicted.",
+      "type": "Individual model",
+      "assetType": "model",
+      "category": "Architectural Elements",
+      "subcategory": "Entrance door",
+      "room": [
+        "Entrance"
+      ],
+      "previewScope": "isolated_asset",
+      "collection": false,
+      "classificationConfidence": "high"
+    },
+    "ch2549271708-m544": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewBasis": "Root-approved actual-image comparison and original Telegram caption/link audit",
+      "reason": "Visual review: Interior doors preview. A different visible product repeats the same claimed model ID; identity remains conflicted.",
+      "type": "Individual model",
+      "assetType": "model",
+      "category": "Architectural Elements",
+      "subcategory": "Interior doors",
+      "room": [],
+      "previewScope": "collection",
+      "collection": true,
+      "classificationConfidence": "high"
+    },
+    "web-free3dinteriorpublic-878": {
+      "assetType": "model",
+      "category": "Sofas",
+      "subcategory": "Modular sofas",
+      "room": [],
+      "previewScope": "individual_model",
+      "classificationConfidence": "high",
+      "reason": "Black modular upholstered sofa variations shown as isolated product renders.",
+      "evidenceImagePath": "C:\\Users\\Ayoob\\Documents\\ChatGPT\\Agent Builder\\tmp\\narrative-public-batch\\contact_sheet.jpg",
+      "reviewStatus": "visually_reviewed",
+      "reviewed": true,
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked",
+      "reviewedImageSha256": "561a94fe2220e920feb696813462d8573c7e1b33c1a2a0c84ea689685d96ab89"
+    },
+    "web-free3dinteriorpublic-884": {
+      "assetType": "model",
+      "category": "Kitchen",
+      "subcategory": "Food and drinks",
+      "room": [],
+      "previewScope": "individual_model",
+      "classificationConfidence": "high",
+      "reason": "Isolated labelled beverage bottles; consistent with bottle collection title.",
+      "evidenceImagePath": "C:\\Users\\Ayoob\\Documents\\ChatGPT\\Agent Builder\\tmp\\narrative-public-batch\\contact_sheet.jpg",
+      "reviewStatus": "visually_reviewed",
+      "reviewed": true,
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked",
+      "reviewedImageSha256": "31987be060e40f4c2fca0c794d547e57b165683d1a8ab62b1a2407b8710f3b80"
+    },
+    "web-free3dinteriorpublic-890": {
+      "assetType": "model",
+      "category": "Other",
+      "subcategory": "Sports equipment",
+      "room": [],
+      "previewScope": "detail_preview",
+      "classificationConfidence": "medium",
+      "reason": "Close view of black gym equipment/weights; full rack extent not visible.",
+      "evidenceImagePath": "C:\\Users\\Ayoob\\Documents\\ChatGPT\\Agent Builder\\tmp\\narrative-public-batch\\contact_sheet.jpg",
+      "reviewStatus": "visually_reviewed",
+      "reviewed": true,
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked",
+      "reviewedImageSha256": "926d1f54268b243bf7d579dcb9acd1b2a2e3ce49ff4edd152e1d3b0397ab3dc5"
+    },
+    "web-free3dinteriorpublic-896": {
+      "assetType": "model",
+      "category": "Other",
+      "subcategory": "Sports equipment",
+      "room": [],
+      "previewScope": "individual_model",
+      "classificationConfidence": "high",
+      "reason": "Blue table tennis table shown open and partially folded.",
+      "evidenceImagePath": "C:\\Users\\Ayoob\\Documents\\ChatGPT\\Agent Builder\\tmp\\narrative-public-batch\\contact_sheet.jpg",
+      "reviewStatus": "visually_reviewed",
+      "reviewed": true,
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked",
+      "reviewedImageSha256": "b3924abf78f3f2cfb3191c8716e8f56f517566da54b81c4cce727bf4126e7817"
+    },
+    "web-textures_album-3208": {
+      "assetType": "material_texture",
+      "category": "Materials",
+      "subcategory": "Wall panels",
+      "room": [],
+      "previewScope": "material_surface",
+      "classificationConfidence": "high",
+      "reason": "Repeated dark faceted geometric surface; material composition not verified.",
+      "evidenceImagePath": "C:\\Users\\Ayoob\\Documents\\ChatGPT\\Agent Builder\\tmp\\narrative-public-batch\\contact_sheet.jpg",
+      "reviewStatus": "visually_reviewed",
+      "reviewed": true,
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked",
+      "reviewedImageSha256": "854514c2052b4498252d068fe517011948d0ecc286dedba6c14af054c557de43"
+    },
+    "web-textures_album-3210": {
+      "assetType": "material_texture",
+      "category": "Materials",
+      "subcategory": "Wallpaper",
+      "room": [],
+      "previewScope": "material_swatch",
+      "classificationConfidence": "high",
+      "reason": "Off-white fine textured spherical material swatch; exact caption Wallpaper001B.",
+      "evidenceImagePath": "C:\\Users\\Ayoob\\Documents\\ChatGPT\\Agent Builder\\tmp\\narrative-public-batch\\contact_sheet.jpg",
+      "reviewStatus": "visually_reviewed",
+      "reviewed": true,
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked",
+      "reviewedImageSha256": "8bb426a9f43b927556b6a07fb76ab623b163428748ddf0efa9e51cc04e0d9d2c"
+    },
+    "web-textures_album-3212": {
+      "assetType": "material_texture",
+      "category": "Materials",
+      "subcategory": "Wall finishes",
+      "room": [
+        "Dining room"
+      ],
+      "previewScope": "material_context",
+      "classificationConfidence": "medium",
+      "reason": "Dining interior used as finish context; linked title ICE TANZANIA ALMOND identifies material, not a full-scene archive.",
+      "evidenceImagePath": "C:\\Users\\Ayoob\\Documents\\ChatGPT\\Agent Builder\\tmp\\narrative-public-batch\\contact_sheet.jpg",
+      "reviewStatus": "visually_reviewed",
+      "reviewed": true,
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked",
+      "reviewedImageSha256": "4873f2c53ff44ce2541f302d24d65ccd2c8315a2d17fb8af211c306eab9e8431"
+    },
+    "web-textures_album-3217": {
+      "assetType": "material_texture",
+      "category": "Materials",
+      "subcategory": "Other",
+      "room": [],
+      "previewScope": "material_swatch",
+      "classificationConfidence": "medium",
+      "reason": "Pale ivory spherical swatch; caption Ivory001B porcelia. Exact material composition unverified.",
+      "evidenceImagePath": "C:\\Users\\Ayoob\\Documents\\ChatGPT\\Agent Builder\\tmp\\narrative-public-batch\\contact_sheet.jpg",
+      "reviewStatus": "visually_reviewed",
+      "reviewed": true,
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked",
+      "reviewedImageSha256": "1661f353eb4efe7d9e983f6918efa3922b97ad7583845c897adbff98bd3de1ca"
+    },
+    "web-textures_album-3220": {
+      "assetType": "material_texture",
+      "category": "Materials",
+      "subcategory": "Wicker",
+      "room": [],
+      "previewScope": "material_swatch",
+      "classificationConfidence": "high",
+      "reason": "Warm woven wicker spherical swatch. No filename association proven.",
+      "evidenceImagePath": "C:\\Users\\Ayoob\\Documents\\ChatGPT\\Agent Builder\\tmp\\narrative-public-batch\\contact_sheet.jpg",
+      "reviewStatus": "visually_reviewed",
+      "reviewed": true,
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked",
+      "reviewedImageSha256": "ab2988f193053698b4b411d858cabdbfc2193b44ab4b8bc8d7a096671b9537b9"
+    },
+    "web-textures_album-3222": {
+      "assetType": "material_texture",
+      "category": "Materials",
+      "subcategory": "Stone",
+      "room": [],
+      "previewScope": "material_swatch",
+      "classificationConfidence": "high",
+      "reason": "Light veined spherical stone swatch; caption Marble001.",
+      "evidenceImagePath": "C:\\Users\\Ayoob\\Documents\\ChatGPT\\Agent Builder\\tmp\\narrative-public-batch\\contact_sheet.jpg",
+      "reviewStatus": "visually_reviewed",
+      "reviewed": true,
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked",
+      "reviewedImageSha256": "ea7e503f91283dfeed0b06467cc5a30bf46b1527c447d86e36930a32319882f8"
+    },
+    "web-textures_album-3224": {
+      "assetType": "material_texture",
+      "category": "Materials",
+      "subcategory": "Concrete",
+      "room": [],
+      "previewScope": "material_swatch",
+      "classificationConfidence": "high",
+      "reason": "Pale rough concrete spherical swatch; caption Concrete wall.",
+      "evidenceImagePath": "C:\\Users\\Ayoob\\Documents\\ChatGPT\\Agent Builder\\tmp\\narrative-public-batch\\contact_sheet.jpg",
+      "reviewStatus": "visually_reviewed",
+      "reviewed": true,
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked",
+      "reviewedImageSha256": "bd95ffe2949a7f9cfc902debd10789d52df11fbcc1918a55dcee882161ac73c7"
+    },
+    "web-revit_library-1118": {
+      "assetType": "revit",
+      "category": "Architectural Elements",
+      "subcategory": "Doors",
+      "room": [],
+      "previewScope": "individual_model",
+      "classificationConfidence": "high",
+      "reason": "Glazed wood-toned door assembly in a wall segment. Exact-title matching .rfa attachment post verified.",
+      "evidenceImagePath": "C:\\Users\\Ayoob\\Documents\\ChatGPT\\Agent Builder\\tmp\\narrative-public-batch\\contact_sheet.jpg",
+      "reviewStatus": "visually_reviewed",
+      "reviewed": true,
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked",
+      "reviewedImageSha256": "d3eccff7aedaf9f64b279644e891f9a85f91e923e18ff01e19c70b6c395ce9ec"
+    },
+    "web-revit_library-1120": {
+      "assetType": "model",
+      "category": "Architectural Elements",
+      "subcategory": "Doors",
+      "room": [],
+      "previewScope": "individual_model",
+      "classificationConfidence": "high",
+      "reason": "Folding glazed door assembly. Revit channel context only; no specific attachment association proven.",
+      "evidenceImagePath": "C:\\Users\\Ayoob\\Documents\\ChatGPT\\Agent Builder\\tmp\\narrative-public-batch\\contact_sheet.jpg",
+      "reviewStatus": "visually_reviewed",
+      "reviewed": true,
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked",
+      "reviewedImageSha256": "bd477b211683f25d83ef0b6611402146580333eae379b29d12b4e00a4f36d693"
+    },
+    "web-revit_library-1122": {
+      "assetType": "model",
+      "category": "Architectural Elements",
+      "subcategory": "Doors",
+      "room": [],
+      "previewScope": "individual_model",
+      "classificationConfidence": "high",
+      "reason": "Wood-toned glazed balcony door assembly. No specific Revit-family attachment association proven.",
+      "evidenceImagePath": "C:\\Users\\Ayoob\\Documents\\ChatGPT\\Agent Builder\\tmp\\narrative-public-batch\\contact_sheet.jpg",
+      "reviewStatus": "visually_reviewed",
+      "reviewed": true,
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked",
+      "reviewedImageSha256": "c1b7cecee9a62ea4f385ea4d81771d46b34ba68a2e21c1eecf73a8489b7f26bd"
+    },
+    "web-revit_library-1124": {
+      "assetType": "revit",
+      "category": "Architectural Elements",
+      "subcategory": "Doors",
+      "room": [],
+      "previewScope": "individual_model",
+      "classificationConfidence": "high",
+      "reason": "Door with full-height side glazing. Exact-title matching .rfa attachment post verified.",
+      "evidenceImagePath": "C:\\Users\\Ayoob\\Documents\\ChatGPT\\Agent Builder\\tmp\\narrative-public-batch\\contact_sheet.jpg",
+      "reviewStatus": "visually_reviewed",
+      "reviewed": true,
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked",
+      "reviewedImageSha256": "e6be4f7f1540c750e26cdecd68ac03eee912fe419b440b745ae24e972d6f4447"
+    },
+    "3423388.60982d4b4a978": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "Three suspended seats surround a central rotating post.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Play & sports",
+      "subcategory": "Playground carousel",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "2670721.5e1b5d0f4fa48": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "The preview shows a timber swing frame with suspended seats.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Play & sports",
+      "subcategory": "Playground swings",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [
+        "Exterior"
+      ],
+      "classificationConfidence": "high"
+    },
+    "1810430.5abd28a7dcedd": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "A slide and a climbing tower occupy the isolated product preview.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Play & sports",
+      "subcategory": "Climbing frame",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "2579339.5da46afae5573": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "A play tower has a slide and a rope climbing net.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Play & sports",
+      "subcategory": "Climbing frame",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "2777770.5e872ccb58f2f": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "Connected play towers and a yellow slide form one playground structure.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Play & sports",
+      "subcategory": "Climbing frame",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "6347114.660144050c8ee": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "The patterned architectural panels are shown installed and in detail.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Wall & Ceiling Elements",
+      "subcategory": "Wall panels",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "96051.536537de6d87c": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "The preview groups a cot and coordinating nursery pieces.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Beds",
+      "subcategory": "Nursery furniture set",
+      "collection": true,
+      "previewScope": "collection",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "102801.5391d33788417": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "The television appears isolated on its base.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Appliances & Electronics",
+      "subcategory": "Television",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "101332.53884d5c4834e": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "A basin and tall curved faucet fill the preview.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Fixtures",
+      "subcategory": "Kitchen sink and faucet",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [
+        "Kitchen"
+      ],
+      "classificationConfidence": "high"
+    },
+    "2851937.5ebe7f5a390ee": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "A framed wall relief and its geometric wood pieces are shown.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Wall & Ceiling Elements",
+      "subcategory": "Wall panels",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "4725298.63963b827fe38": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "Three door finishes and their details are displayed.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Doors & Windows",
+      "subcategory": "Interior doors",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "1668023.5a741bfc2ed15": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "A door elevation appears with alternative finishes.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Doors & Windows",
+      "subcategory": "Interior doors",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "2008971.5b376173382ee": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "Door elevations are presented side by side.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Doors & Windows",
+      "subcategory": "Interior doors",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "4864811.63d707028ef6b": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "Flush door variants and fittings are isolated in the preview.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Doors & Windows",
+      "subcategory": "Interior doors",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "2311014.5c0d97e165b7a": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "The cabinetry and island are presented with product detail views.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Kitchens",
+      "subcategory": "Fitted kitchen",
+      "collection": true,
+      "previewScope": "collection",
+      "room": [
+        "Kitchen"
+      ],
+      "classificationConfidence": "high"
+    },
+    "5798646.6537954a38ec8": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "A single fitted run of cabinetry, appliance and sink is presented frontally.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Kitchens",
+      "subcategory": "Fitted kitchen",
+      "collection": true,
+      "previewScope": "collection",
+      "room": [
+        "Kitchen"
+      ],
+      "classificationConfidence": "high"
+    },
+    "1921610.5aff1ec6d671c": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "A suspended branching light fixture is pictured on white.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Lighting",
+      "subcategory": "Pendant light",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "6357418.66042d8b96067": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "The preview arranges a group of sculptural ceramic vessels.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Decor & Accessories",
+      "subcategory": "Decorative vessels",
+      "collection": true,
+      "previewScope": "collection",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "6220236.65d3983800a48": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "Watches on display rolls appear in two views; the caption identifies watch brands.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Decor & Accessories",
+      "subcategory": "Watch display",
+      "collection": true,
+      "previewScope": "collection",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "2034043.5b4634a904d56": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "The brick surface is shown in a 4K surface sample with magnified detail.",
+      "assetType": "material_texture",
+      "type": "Unclassified",
+      "category": "Materials & Textures",
+      "subcategory": "Brick",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "3097090.5f9cd20f63b98": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "Material spheres and upright swatches demonstrate the brick finish.",
+      "assetType": "material_texture",
+      "type": "Unclassified",
+      "category": "Materials & Textures",
+      "subcategory": "Brick",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "2347291.5c4fbe5793658": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "A brick texture sheet is shown with its pixel dimensions.",
+      "assetType": "material_texture",
+      "type": "Unclassified",
+      "category": "Materials & Textures",
+      "subcategory": "Brick",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "4114524.6251d37a1fb40": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "A surface sphere and color samples accompany a seamless texture caption.",
+      "assetType": "material_texture",
+      "type": "Unclassified",
+      "category": "Materials & Textures",
+      "subcategory": "Brick",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "6078074.65a28e06f2586": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "The stair assembly is the subject of the preview and the caption identifies steps and railings.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Architectural Elements",
+      "subcategory": "Staircases",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "2034198.5b463e220adba": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "The preview uses a 4K surface sample and magnified brick detail.",
+      "assetType": "material_texture",
+      "type": "Unclassified",
+      "category": "Materials & Textures",
+      "subcategory": "Brick",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "5946750.656e230802ba0f": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "The close surface sample accompanies explicit seamless brick texture tags.",
+      "assetType": "material_texture",
+      "type": "Unclassified",
+      "category": "Materials & Textures",
+      "subcategory": "Brick",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "6459385.662642cbaed00": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "The preview isolates a fitted cabinetry run with integrated appliances.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Kitchens",
+      "subcategory": "Fitted kitchen",
+      "collection": true,
+      "previewScope": "collection",
+      "room": [
+        "Kitchen"
+      ],
+      "classificationConfidence": "high"
+    },
+    "5091581.6425718d01f3d": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "The preview shows a vanity and basin against a short wall with mirror.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Bathrooms & Sanitary",
+      "subcategory": "Vanity and basin",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [
+        "Bathroom"
+      ],
+      "classificationConfidence": "high"
+    },
+    "ch1495206648-m92": {
+      "decision": "include",
+      "reviewed": true,
+      "reviewedAt": "2026-11-28",
+      "reviewBasis": "Retained catalogue preview and source caption inspected together",
+      "reason": "An isolated bicycle is visible and the source identifies a sports item.",
+      "assetType": "model",
+      "type": "Individual model",
+      "category": "Vehicles",
+      "subcategory": "Bicycles",
+      "collection": false,
+      "previewScope": "isolated_asset",
+      "room": [],
+      "classificationConfidence": "high"
+    },
+    "web-oasis3d-8591": {
+      "reviewed": true,
+      "reviewedImageSha256": "bb39f882ad0103204e0d361ed4c6d222097be804ecbb27c9c27d4bbac398622a",
+      "assetType": "model",
+      "category": "Tables",
+      "subcategory": "Dining tables",
+      "previewScope": "individual_model",
+      "reason": "Circular dark tabletop on four angled supports; the post tags it as a table.",
+      "classificationConfidence": "high",
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked"
+    },
+    "web-oasis3d-8593": {
+      "reviewed": true,
+      "reviewedImageSha256": "9002f94e784d1c4530cf223d743646acdd2f8b22d48355b5e8e2b1e924c87304",
+      "assetType": "model",
+      "category": "Decor & Accessories",
+      "subcategory": "Vases & arrangements",
+      "previewScope": "individual_model",
+      "reason": "Three differently shaped vessels holding dried stems; the post identifies a decorative set.",
+      "classificationConfidence": "high",
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked"
+    },
+    "web-oasis3d-8595": {
+      "reviewed": true,
+      "reviewedImageSha256": "9704413badb10736cdc7365cfb685ca44bdeaa00aa0ed3cd63ab187ad17851ef",
+      "assetType": "model",
+      "category": "Doors & Windows",
+      "subcategory": "Entrance doors",
+      "previewScope": "individual_model",
+      "reason": "Open and closed views of a wood-finish entrance door and its fittings match the door tag.",
+      "classificationConfidence": "high",
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked"
+    },
+    "web-oasis3d-8597": {
+      "reviewed": true,
+      "reviewedImageSha256": "a163b7faa24a8eb1975ce11abc4189225bda032d7ef2396ac759a1c38bccd4db",
+      "assetType": "model",
+      "category": "Bathrooms & Sanitary",
+      "subcategory": "Toilets & bidets",
+      "previewScope": "individual_model",
+      "reason": "A separate toilet and bidet are depicted side-by-side. The caption specifically names toilets and bidets.",
+      "classificationConfidence": "high",
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked"
+    },
+    "web-revitone-2871": {
+      "reviewed": true,
+      "reviewedImageSha256": "af25f08466d8a7c6b04a0217dad86c76e6442ccaf743e0fdbefecbcaa673f2a8",
+      "assetType": "revit",
+      "category": "Lighting",
+      "subcategory": "Pendant lights",
+      "previewScope": "individual_model",
+      "reason": "Two pendant profiles in the actual preview are labelled TAISHA 792790 and 832425L. Each exact code appears in its named Revit family file.",
+      "classificationConfidence": "high",
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked"
+    },
+    "web-revitone-2876": {
+      "reviewed": true,
+      "reviewedImageSha256": "072fc67c346255af370733186035cfb1b2ffbccd14dedbc84eb7af87d5c4995b",
+      "assetType": "revit",
+      "category": "Plants",
+      "subcategory": "Hanging plants",
+      "previewScope": "individual_model",
+      "reason": "The redSpace preview shows ivy on stands, in hanging planters, and suspended from a lamp. Five named ivy family files in the linked document album match these configurations and the Revit/plant caption.",
+      "classificationConfidence": "high",
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked"
+    },
+    "web-revitone-2882": {
+      "reviewed": true,
+      "reviewedImageSha256": "685ab1d36b7fe323096f8ebf86295efdd2d72892c52f3ffe2125eb538eea64ea",
+      "assetType": "revit",
+      "category": "Storage",
+      "subcategory": "Safes",
+      "previewScope": "individual_model",
+      "reason": "The preview shows safe bodies and lock options; the source names the parametric safe for Revit 2024 and the family file repeats both descriptors.",
+      "classificationConfidence": "high",
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked"
+    },
+    "web-revitone-2884": {
+      "reviewed": true,
+      "reviewedImageSha256": "a6ec92e5242fa7a74705f0bcf1dbc0328ecc223978f8030af7c7faa9b4957ea1",
+      "assetType": "revit",
+      "category": "Lighting",
+      "subcategory": "Floor lamps",
+      "previewScope": "individual_model",
+      "reason": "The preview depicts three numbered floor lamps matching the three numbered floor-lamp filenames and the Revit 2026 three-lamp caption.",
+      "classificationConfidence": "high",
+      "decision": "include",
+      "reviewBasis": "Actual public-preview photo visually reviewed; public source page and CDN image checked"
+    }
+  },
+  "identitySplits": [
+    {
+      "legacyId": "3256062.601b457f757f8",
+      "claimedId": "3256062.601b457f757f8",
+      "channelId": "2549271708",
+      "reason": "Visually different products share the same source-labelled model ID. The original identifier is retained only for legacy selection continuity, not as confirmed identity.",
+      "branches": [
+        {
+          "id": "3256062.601b457f757f8",
+          "messageIds": [
+            367
+          ],
+          "name": "Wave by falper",
+          "archiveMessageIds": [
+            368
+          ],
+          "review": {
+            "decision": "include",
+            "reviewed": true,
+            "reviewBasis": "Root-approved actual-image comparison and original Telegram caption/link audit",
+            "reason": "Visual review: Wall-hung washbasins preview. A different visible product repeats the same claimed model ID; identity remains conflicted.",
+            "type": "Individual model",
+            "assetType": "model",
+            "category": "Fixtures",
+            "subcategory": "Wall-hung washbasins",
+            "room": [
+              "Bathroom"
+            ],
+            "previewScope": "isolated_asset",
+            "collection": false,
+            "classificationConfidence": "high"
+          }
+        },
+        {
+          "id": "ch2549271708-m371",
+          "messageIds": [
+            371
+          ],
+          "name": "Ceto by Ross Gardam",
+          "archiveMessageIds": [
+            372
+          ],
+          "review": {
+            "decision": "include",
+            "reviewed": true,
+            "reviewBasis": "Root-approved actual-image comparison and original Telegram caption/link audit",
+            "reason": "Visual review: Ceiling lights preview. A different visible product repeats the same claimed model ID; identity remains conflicted.",
+            "type": "Individual model",
+            "assetType": "model",
+            "category": "Lighting",
+            "subcategory": "Ceiling lights",
+            "room": [],
+            "previewScope": "isolated_asset",
+            "collection": false,
+            "classificationConfidence": "high"
+          }
+        }
+      ]
+    },
+    {
+      "legacyId": "3024476.5f5aabad33136",
+      "claimedId": "3024476.5f5aabad33136",
+      "channelId": "2549271708",
+      "reason": "Visually different products share the same source-labelled model ID. The original identifier is retained only for legacy selection continuity, not as confirmed identity.",
+      "branches": [
+        {
+          "id": "3024476.5f5aabad33136",
+          "messageIds": [
+            398
+          ],
+          "name": "Mara Hoffman Chair",
+          "archiveMessageIds": [
+            399
+          ],
+          "review": {
+            "decision": "include",
+            "reviewed": true,
+            "reviewBasis": "Root-approved actual-image comparison and original Telegram caption/link audit",
+            "reason": "Visual review: Upholstered chair preview. A different visible product repeats the same claimed model ID; identity remains conflicted.",
+            "type": "Individual model",
+            "assetType": "model",
+            "category": "Chairs",
+            "subcategory": "Upholstered chair",
+            "room": [],
+            "previewScope": "isolated_asset",
+            "collection": false,
+            "classificationConfidence": "high"
+          }
+        },
+        {
+          "id": "ch2549271708-m400",
+          "messageIds": [
+            400
+          ],
+          "name": "Pierre Augustin Rose Sofa And Serpentine Sofa Vladimir kagan",
+          "archiveMessageIds": [
+            401
+          ],
+          "review": {
+            "decision": "include",
+            "reviewed": true,
+            "reviewBasis": "Root-approved actual-image comparison and original Telegram caption/link audit",
+            "reason": "Visual review: Sofa collection preview. A different visible product repeats the same claimed model ID; identity remains conflicted.",
+            "type": "Individual model",
+            "assetType": "model",
+            "category": "Sofas",
+            "subcategory": "Sofa collection",
+            "room": [
+              "Living Room"
+            ],
+            "previewScope": "collection",
+            "collection": true,
+            "classificationConfidence": "high"
+          }
+        }
+      ]
+    },
+    {
+      "legacyId": "5071483.641dc61eb67d6",
+      "claimedId": "5071483.641dc61eb67d6",
+      "channelId": "2549271708",
+      "reason": "Visually different products share the same source-labelled model ID. The original identifier is retained only for legacy selection continuity, not as confirmed identity.",
+      "branches": [
+        {
+          "id": "5071483.641dc61eb67d6",
+          "messageIds": [
+            542
+          ],
+          "name": "Entrance metal door Status (Bulat) 3D Model",
+          "archiveMessageIds": [],
+          "review": {
+            "decision": "include",
+            "reviewed": true,
+            "reviewBasis": "Root-approved actual-image comparison and original Telegram caption/link audit",
+            "reason": "Visual review: Entrance door preview. A different visible product repeats the same claimed model ID; identity remains conflicted.",
+            "type": "Individual model",
+            "assetType": "model",
+            "category": "Architectural Elements",
+            "subcategory": "Entrance door",
+            "room": [
+              "Entrance"
+            ],
+            "previewScope": "isolated_asset",
+            "collection": false,
+            "classificationConfidence": "high"
+          }
+        },
+        {
+          "id": "ch2549271708-m544",
+          "messageIds": [
+            544
+          ],
+          "name": "interior door 019",
+          "archiveMessageIds": [],
+          "review": {
+            "decision": "include",
+            "reviewed": true,
+            "reviewBasis": "Root-approved actual-image comparison and original Telegram caption/link audit",
+            "reason": "Visual review: Interior doors preview. A different visible product repeats the same claimed model ID; identity remains conflicted.",
+            "type": "Individual model",
+            "assetType": "model",
+            "category": "Architectural Elements",
+            "subcategory": "Interior doors",
+            "room": [],
+            "previewScope": "collection",
+            "collection": true,
+            "classificationConfidence": "high"
+          }
+        }
+      ]
+    }
+  ],
+  "classificationReviewUpdatedAt": "2026-11-28"
+}

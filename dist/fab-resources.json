@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "publisher": "Quixel Megascans",
+  "sellerUrl": "https://www.fab.com/sellers/Quixel%20Megascans",
+  "freeBrowseUrl": "https://www.fab.com/sellers/Quixel%20Megascans?is_free=1",
+  "publisherAnnouncement": "https://quixel.com/news/update-megascans-are-going-free-again",
+  "items": [
+    {
+      "id": "043b4be9-c862-498f-ac83-e1456bab1f0b",
+      "title": "Wooden Chair",
+      "assetType": "model",
+      "category": "Seating",
+      "description": "Armless dining chair measuring 50 × 52 × 87 cm.",
+      "formats": [
+        "FBX",
+        "GLB",
+        "glTF",
+        "USDZ"
+      ],
+      "publisher": "Quixel Megascans",
+      "url": "https://www.fab.com/listings/043b4be9-c862-498f-ac83-e1456bab1f0b",
+      "preview": "https://media.fab.com/image_previews/gallery_images/e0208301-5df9-4bee-8698-5f10cf97c85b/11774a5a-ca80-4920-aa4c-5bec99c56c7b.jpg",
+      "priceLabel": "Free",
+      "priceCheckedAt": "2026-11-28",
+      "license": null,
+      "accountEntitlement": "unknown"
+    },
+    {
+      "id": "563864a3-a543-48df-804a-bed4d77534fa",
+      "title": "Residential South Asian Furniture Chair Wood Carved 02",
+      "assetType": "model",
+      "category": "Seating",
+      "description": "Carved timber chair from Quixel’s South Asian residential collection.",
+      "formats": [
+        "FBX",
+        "GLB",
+        "glTF",
+        "USDZ"
+      ],
+      "publisher": "Quixel Megascans",
+      "url": "https://www.fab.com/listings/563864a3-a543-48df-804a-bed4d77534fa",
+      "preview": "https://media.fab.com/image_previews/gallery_images/8f5ce859-70e9-4e74-9110-a7b4adc2d5d1/bfc5d37e-6aaf-4509-bc91-f24aacab8f5e.jpg",
+      "priceLabel": "Free",
+      "priceCheckedAt": "2026-11-28",
+      "license": null,
+      "accountEntitlement": "unknown"
+    },
+    {
+      "id": "4c1b9645-ceed-4c9b-8ec8-75c8087b90d6",
+      "title": "Rough Brick Wall",
+      "assetType": "material_texture",
+      "category": "Brickwork",
+      "description": "A 2 × 2 m brick-and-mortar surface scanned at 4,096 px/m.",
+      "formats": [
+        "Texture set",
+        "glTF"
+      ],
+      "publisher": "Quixel Megascans",
+      "url": "https://www.fab.com/listings/4c1b9645-ceed-4c9b-8ec8-75c8087b90d6",
+      "preview": "https://media.fab.com/image_previews/gallery_images/ad56970e-33f7-4e0b-bf65-7d48a81af3ef/c6499d89-1e7a-4892-8cd7-b296cc48b913.jpg",
+      "priceLabel": "Free",
+      "priceCheckedAt": "2026-11-28",
+      "license": null,
+      "accountEntitlement": "unknown"
+    },
+    {
+      "id": "2e3f2db6-4947-467b-b5e2-acf5ddde316d",
+      "title": "Smooth Layered Rock",
+      "assetType": "material_texture",
+      "category": "Stone surfaces",
+      "description": "A 1 × 1 m layered rock surface with nine material maps.",
+      "formats": [
+        "Texture set",
+        "glTF"
+      ],
+      "publisher": "Quixel Megascans",
+      "url": "https://www.fab.com/listings/2e3f2db6-4947-467b-b5e2-acf5ddde316d",
+      "preview": "https://media.fab.com/image_previews/gallery_images/eeeb5e2d-558a-4f40-878e-1e175591e3ef/a1cb9935-3ec1-4878-9365-75e12c0051e3.jpg",
+      "priceLabel": "Free",
+      "priceCheckedAt": "2026-11-28",
+      "license": null,
+      "accountEntitlement": "unknown"
+    },
+    {
+      "id": "2341912b-38c4-4d83-aa01-b36ae5f422bb",
+      "title": "Rock",
+      "assetType": "model",
+      "category": "Landscape",
+      "description": "A closed granite mesh measuring 1.61 × 1.21 × 1.26 m.",
+      "formats": [
+        "FBX",
+        "GLB",
+        "glTF",
+        "USDZ"
+      ],
+      "publisher": "Quixel Megascans",
+      "url": "https://www.fab.com/listings/2341912b-38c4-4d83-aa01-b36ae5f422bb",
+      "preview": "https://media.fab.com/image_previews/gallery_images/7a02b8d1-68e5-478e-9a00-9b0b6d3fbd6c/8fa9f3bf-7f69-40c6-ad4f-4e80887546dc.jpg",
+      "priceLabel": "Free",
+      "priceCheckedAt": "2026-11-28",
+      "license": null,
+      "accountEntitlement": "unknown"
+    },
+    {
+      "id": "836ed2f8-e2d6-49be-98d3-59d104bd351e",
+      "title": "Dark Ruins Megascans Sample",
+      "assetType": "scene",
+      "category": "Full scenes",
+      "description": "An Unreal Engine sample environment for exploring ruin interiors and lighting.",
+      "formats": [
+        "Unreal Engine"
+      ],
+      "publisher": "Quixel Megascans",
+      "url": "https://www.fab.com/listings/836ed2f8-e2d6-49be-98d3-59d104bd351e",
+      "preview": "https://media.fab.com/image_previews/gallery_images/6a061529-2c57-4433-bf00-faed367383f5/e05f358c-f4c8-4445-b4e4-a20e6f4daa8c.jpg",
+      "priceLabel": "Free",
+      "priceCheckedAt": "2026-11-28",
+      "license": null,
+      "accountEntitlement": "unknown"
+    }
+  ]
+}

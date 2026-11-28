@@ -1,0 +1,308 @@
+<Window x:Class="NarrativeModels.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:NarrativeModels.App"
+        Title="narrative.models — Studio Library" Width="1360" Height="880" MinWidth="720" MinHeight="520"
+        Background="{StaticResource Paper}" Foreground="{StaticResource Ink}" FontSize="13"
+        Icon="pack://application:,,,/Assets/narrative-models.ico" WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.InputBindings>
+    <KeyBinding Key="F" Modifiers="Control" Command="{x:Static local:MainWindow.FocusSearch}"/>
+    <KeyBinding Key="F5" Command="{x:Static local:MainWindow.RefreshCatalogue}"/>
+  </Window.InputBindings>
+  <Window.CommandBindings>
+    <CommandBinding Command="{x:Static local:MainWindow.FocusSearch}" Executed="OnFocusSearch"/>
+    <CommandBinding Command="{x:Static local:MainWindow.RefreshCatalogue}" Executed="OnRefreshNow"/>
+  </Window.CommandBindings>
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition x:Name="SidebarColumn" Width="248"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- Navigation rail: full lockup on wide windows, the mark when narrow -->
+    <Border Grid.Column="0" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0" Padding="18,22,14,16">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+          <Image x:Name="LogoFull" Source="{StaticResource LogoImage}" Height="22" HorizontalAlignment="Left" ToolTip="narrative.models" AutomationProperties.Name="narrative.models"/>
+          <Image x:Name="LogoMark" Source="{StaticResource MarkImage}" Height="34" HorizontalAlignment="Left" Visibility="Collapsed" AutomationProperties.Name="narrative.models"/>
+          <TextBlock x:Name="StudioName" Text="Narrative Design Studio" Style="{StaticResource Small}" Margin="1,6,0,22"/>
+          <TextBlock x:Name="SidebarLabel" Text="Asset types" Style="{StaticResource Eyebrow}" Margin="10,0,0,6"/>
+          <ItemsControl x:Name="SectionList" KeyboardNavigation.TabNavigation="Once">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <RadioButton GroupName="sections" Style="{StaticResource NavButton}" IsChecked="{Binding IsActive, Mode=OneWay}" Tag="{Binding Id}" Click="OnSection" AutomationProperties.Name="{Binding Label}">
+                  <DockPanel>
+                    <TextBlock Text="{Binding Icon}" Width="22" Foreground="{StaticResource Muted}"/>
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding CountText}" Foreground="{StaticResource Muted}" FontSize="11.5" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="lbl" Text="{Binding Label}" FontWeight="Medium" TextTrimming="CharacterEllipsis"/>
+                  </DockPanel>
+                </RadioButton>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,1" Margin="0,18,0,0" Padding="10,8">
+            <StackPanel>
+              <Button Style="{StaticResource LinkButton}" Content="Quixel Megascans" Click="OnQuixel" FontWeight="SemiBold"/>
+              <Button Style="{StaticResource LinkButton}" Content="Megascans seller on Fab ↗" Click="OnFabSeller" FontWeight="Medium" FontSize="12" Foreground="{StaticResource Earth}"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom" Margin="10,0,0,0">
+          <TextBlock Text="Studio catalogue" FontWeight="SemiBold"/>
+          <TextBlock x:Name="SourcesLine" Text="—" Style="{StaticResource Small}"/>
+          <Button Style="{StaticResource LinkButton}" Content="Settings &amp; about" Click="OnSettings" Margin="0,8,0,0" FontSize="12"/>
+        </StackPanel>
+        <Grid/>
+      </DockPanel>
+    </Border>
+
+    <!-- Workspace -->
+    <Grid Grid.Column="1">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+
+      <DockPanel Grid.Row="0" Margin="28,16,28,0">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <Button Content="Backup &amp; restore" Style="{StaticResource QuietButton}" Click="OnBackup"/>
+          <Button x:Name="ProjectButton" Style="{StaticResource DarkButton}" Click="OnProject" Margin="8,0,0,0">
+            <StackPanel Orientation="Horizontal"><TextBlock Text="Project"/><Border Background="{StaticResource Paper}" CornerRadius="9" Padding="7,0" Margin="8,0,0,0"><TextBlock x:Name="ProjectCount" Text="0" Foreground="{StaticResource Ink}"/></Border></StackPanel>
+          </Button>
+        </StackPanel>
+        <TextBlock VerticalAlignment="Center" Foreground="{StaticResource Muted}"><Run Text="Narrative"/><Run Text="  /  " Foreground="{StaticResource Stone}"/><Run Text="Studio workspace"/></TextBlock>
+      </DockPanel>
+
+      <ScrollViewer x:Name="BrowseScroll" Grid.Row="1" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <Grid Margin="28,10,28,0">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+          <!-- Editorial heading and genuine featured scene -->
+          <Grid x:Name="Intro" Grid.Row="0" Margin="0,4,0,12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition x:Name="FeatureColumn" Width="420"/></Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Bottom">
+              <TextBlock Style="{StaticResource SerifTitle}" FontSize="64" Margin="0,0,0,2"><Run Text="Asset library"/><Run Text="." Foreground="{StaticResource Clay}"/></TextBlock>
+              <TextBlock Text="Models, scenes and resources for the studio." Foreground="{StaticResource Muted}" FontSize="14"/>
+              <TextBlock Margin="0,10,0,0"><Run x:Name="TotalCount" Text="—" FontWeight="Bold" FontSize="15"/><Run Text=" catalogue entries" Foreground="{StaticResource Muted}"/></TextBlock>
+            </StackPanel>
+            <Button x:Name="FeaturedScene" Grid.Column="1" Height="150" Padding="0" Click="OnFeatured" Margin="16,0,0,0"
+                    ToolTip="Open the featured living room scene from Nook Studio on Telegram" AutomationProperties.Name="Open the featured living room scene from Nook Studio on Telegram">
+              <Grid>
+                <local:PreviewImage Reference="images/b36e7e550cf53d0311a97e3148118b9d21366a4e0815bc152e0d6dc3e975f9ec.webp" DecodeWidth="840"/>
+                <Border VerticalAlignment="Bottom" HorizontalAlignment="Right" Background="#CC282722" CornerRadius="5" Padding="8,3" Margin="8">
+                  <TextBlock Text="Living room scene · Nook Studio" Foreground="{StaticResource Paper}" FontSize="11.5"/>
+                </Border>
+              </Grid>
+            </Button>
+          </Grid>
+
+          <!-- Library views and tools -->
+          <StackPanel Grid.Row="1">
+            <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Margin="0,0,0,12"><DockPanel>
+              <TextBlock DockPanel.Dock="Right" Text="Personal workspace · saved on this PC for your Windows account" Style="{StaticResource Small}" VerticalAlignment="Center"/>
+              <StackPanel Orientation="Horizontal">
+                <RadioButton x:Name="TabBrowse" GroupName="views" Style="{StaticResource TabButton}" Content="Browse" IsChecked="True" Click="OnView" Tag="browse"/>
+                <RadioButton x:Name="TabCollections" GroupName="views" Style="{StaticResource TabButton}" Click="OnView" Tag="collections">
+                  <TextBlock><Run Text="Collections "/><Run x:Name="ChannelCount" Text="0" Foreground="{StaticResource Muted}"/></TextBlock>
+                </RadioButton>
+                <RadioButton x:Name="TabFavourites" GroupName="views" Style="{StaticResource TabButton}" Click="OnView" Tag="favourites">
+                  <TextBlock><Run Text="Favourites "/><Run x:Name="FavouriteCount" Text="0" Foreground="{StaticResource Muted}"/></TextBlock>
+                </RadioButton>
+              </StackPanel>
+            </DockPanel></Border>
+            <StackPanel x:Name="Tools">
+              <Border Style="{StaticResource Card}" Padding="10,2" CornerRadius="8">
+                <DockPanel>
+                  <TextBlock Text="⌕" FontSize="17" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="2,0,8,0"/>
+                  <Border DockPanel.Dock="Right" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="4" Padding="6,0" VerticalAlignment="Center"><TextBlock Text="Ctrl+F" FontSize="11" Foreground="{StaticResource Muted}"/></Border>
+                  <TextBox x:Name="SearchBox" BorderThickness="0" Background="Transparent" FontSize="14" Padding="0,8" TextChanged="OnSearchChanged" KeyDown="OnSearchKey"
+                           AutomationProperties.Name="Search assets" ToolTip="Search names, model IDs, captions, archive filenames, tags (English, Arabic, Russian)"/>
+                </DockPanel>
+              </Border>
+              <WrapPanel Margin="0,10,0,0">
+                <ComboBox x:Name="CategoryFilter" SelectionChanged="OnFilterChanged" AutomationProperties.Name="Filter by category" DisplayMemberPath="Label" MaxWidth="260"/>
+                <ComboBox x:Name="ChannelFilter" SelectionChanged="OnFilterChanged" AutomationProperties.Name="Filter by channel" DisplayMemberPath="Label" MaxWidth="260"/>
+                <ComboBox x:Name="MaterialFilter" SelectionChanged="OnFilterChanged" AutomationProperties.Name="Filter by material or style" DisplayMemberPath="Label" MaxWidth="240"/>
+                <Button x:Name="MoreFiltersButton" Style="{StaticResource OutlineButton}" Content="More filters" Click="OnMoreFilters" Margin="0,0,8,0"/>
+                <ComboBox x:Name="SortBox" SelectionChanged="OnFilterChanged" AutomationProperties.Name="Sort assets" MinWidth="130">
+                  <ComboBoxItem Content="Newest first" Tag="newest" IsSelected="True"/>
+                  <ComboBoxItem Content="Name A–Z" Tag="name"/>
+                </ComboBox>
+                <Button x:Name="DensityComfortable" Style="{StaticResource OutlineButton}" Content="▦" ToolTip="Comfortable gallery" AutomationProperties.Name="Comfortable gallery" Click="OnDensity" Tag="comfortable" Margin="0,0,4,0"/>
+                <Button x:Name="DensityCompact" Style="{StaticResource OutlineButton}" Content="▥" ToolTip="Compact gallery" AutomationProperties.Name="Compact gallery" Click="OnDensity" Tag="compact"/>
+              </WrapPanel>
+              <WrapPanel x:Name="MoreFilters" Visibility="Collapsed" Margin="0,8,0,0">
+                <ComboBox x:Name="RendererFilter" SelectionChanged="OnFilterChanged" AutomationProperties.Name="Renderer" DisplayMemberPath="Label"/>
+                <ComboBox x:Name="RoomFilter" SelectionChanged="OnFilterChanged" AutomationProperties.Name="Room" DisplayMemberPath="Label"/>
+                <ComboBox x:Name="ReviewFilter" SelectionChanged="OnFilterChanged" AutomationProperties.Name="Review status" DisplayMemberPath="Label"/>
+                <ComboBox x:Name="AvailabilityFilter" SelectionChanged="OnFilterChanged" AutomationProperties.Name="Source availability" DisplayMemberPath="Label"/>
+              </WrapPanel>
+              <DockPanel Margin="0,14,0,8">
+                <Button x:Name="ClearFilters" DockPanel.Dock="Right" Style="{StaticResource QuietButton}" Content="Clear filters" Click="OnClearFilters" Visibility="Collapsed"/>
+                <TextBlock VerticalAlignment="Bottom"><Run x:Name="SectionTitle" Text="All assets" FontSize="20" FontWeight="SemiBold"/><Run Text="   "/><Run x:Name="ResultCount" Text="Loading catalogue…" Foreground="{StaticResource Muted}"/></TextBlock>
+              </DockPanel>
+            </StackPanel>
+          </StackPanel>
+
+          <!-- Virtualised gallery (rows of cards) -->
+          <Grid Grid.Row="2" x:Name="GalleryHost">
+            <ListBox x:Name="Gallery" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel"
+                     ScrollViewer.CanContentScroll="True" ScrollViewer.ScrollChanged="OnGalleryScroll" KeyboardNavigation.TabNavigation="Continue"
+                     AutomationProperties.Name="Asset previews" SizeChanged="OnGallerySize">
+              <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                  <Setter Property="Focusable" Value="False"/>
+                  <Setter Property="Padding" Value="0"/>
+                  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><ContentPresenter/></ControlTemplate></Setter.Value></Setter>
+                </Style>
+              </ListBox.ItemContainerStyle>
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <ItemsControl ItemsSource="{Binding Cards}" Margin="0,0,0,14" Focusable="False">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" Columns="{Binding Columns}"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <Border Style="{StaticResource Card}" Margin="0,0,14,0" Visibility="{Binding Visibility}">
+                          <StackPanel>
+                            <Grid Height="{Binding ImageHeight}">
+                              <Button Padding="0" Click="OnOpenCard" Tag="{Binding Card.Key}" AutomationProperties.Name="{Binding OpenLabel}">
+                                <local:PreviewImage Reference="{Binding Card.Image}" DecodeWidth="420"/>
+                              </Button>
+                              <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Background="#E6FFFFFF" CornerRadius="5" Padding="6,2" Margin="8" IsHitTestVisible="False">
+                                <TextBlock Text="{Binding Card.CardCategory}" FontSize="11" FontWeight="SemiBold"/>
+                              </Border>
+                              <Button HorizontalAlignment="Right" VerticalAlignment="Top" Margin="6" Background="#F2FFFFFF" Padding="8,3" Content="{Binding FavGlyph}" Click="OnFavCard" Tag="{Binding Card.Key}" AutomationProperties.Name="{Binding FavLabel}" ToolTip="{Binding FavLabel}"/>
+                              <Button HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="6" Background="{Binding SelectBackground}" Foreground="{Binding SelectForeground}" Padding="9,3" Content="{Binding SelectGlyph}" Click="OnSelectCard" Tag="{Binding Card.Key}" AutomationProperties.Name="{Binding SelectLabel}" ToolTip="{Binding SelectLabel}"/>
+                            </Grid>
+                            <StackPanel Margin="11,9,11,11">
+                              <Button Padding="0" HorizontalContentAlignment="Left" Click="OnOpenCard" Tag="{Binding Card.Key}" ToolTip="{Binding Card.Name}">
+                                <TextBlock Text="{Binding Card.Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                              </Button>
+                              <TextBlock Text="{Binding Card.SourceLine}" Style="{StaticResource Small}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                              <TextBlock Text="{Binding Card.TagsLine}" Style="{StaticResource Small}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Visibility="{Binding DetailVisibility}"/>
+                              <DockPanel Margin="0,6,0,0">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding Card.ReviewBadge}" Style="{StaticResource Small}" FontSize="11"/>
+                                <Button Style="{StaticResource LinkButton}" Content="{Binding ActionText}" Click="OnCardAction" Tag="{Binding Card.ActionUrl}" IsEnabled="{Binding HasAction}" FontSize="12"/>
+                              </DockPanel>
+                            </StackPanel>
+                          </StackPanel>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+
+            <!-- Empty, offline and first-launch states -->
+            <StackPanel x:Name="EmptyState" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,40,0,0" MaxWidth="560">
+              <TextBlock Text="◒" FontSize="30" HorizontalAlignment="Center" Foreground="{StaticResource Stone}"/>
+              <TextBlock x:Name="EmptyTitle" Text="No assets found" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,6"/>
+              <TextBlock x:Name="EmptyText" Text="Try another search or clear your filters." Style="{StaticResource Small}" TextAlignment="Center" FontSize="13"/>
+              <StackPanel x:Name="EmptyActions" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,14,0,0">
+                <Button x:Name="EmptyReset" Style="{StaticResource DarkButton}" Content="Clear filters" Click="OnClearFilters"/>
+                <Button x:Name="EmptyRetry" Style="{StaticResource DarkButton}" Content="Retry" Click="OnRefreshNow" Visibility="Collapsed"/>
+                <Button x:Name="EmptySnapshot" Style="{StaticResource OutlineButton}" Content="Import catalogue snapshot…" Click="OnImportSnapshot" Margin="8,0,0,0" Visibility="Collapsed"/>
+              </StackPanel>
+              <ItemsControl x:Name="ResourceList" Margin="0,24,0,0">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Style="{StaticResource Card}" Padding="14" Margin="0,0,0,10">
+                      <StackPanel>
+                        <TextBlock Text="{Binding Status}" Style="{StaticResource Eyebrow}"/>
+                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15" Margin="0,2"/>
+                        <TextBlock Text="{Binding Description}" Style="{StaticResource Small}"/>
+                        <Button Style="{StaticResource LinkButton}" Content="Open source ↗" Tag="{Binding Url}" Click="OnCardAction" Margin="0,6,0,0"/>
+                        <TextBlock Text="{Binding Footer}" Style="{StaticResource Small}" FontSize="11" Margin="0,4,0,0"/>
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+
+            <ScrollViewer x:Name="CollectionsView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Focusable="False">
+              <StackPanel Margin="0,0,0,24">
+                <DockPanel>
+                  <WrapPanel DockPanel.Dock="Right" VerticalAlignment="Center">
+                    <Button Style="{StaticResource LinkButton}" Content="Browse free Megascans on Fab ↗" Click="OnFabFree" Margin="0,0,18,0"/>
+                    <Button Style="{StaticResource LinkButton}" Content="All Quixel Megascans listings ↗" Click="OnFabSeller"/>
+                  </WrapPanel>
+                  <TextBlock x:Name="QuixelHeading" Text="Quixel Megascans" FontSize="20" FontWeight="SemiBold" Focusable="True"/>
+                </DockPanel>
+                <TextBlock Style="{StaticResource Small}" Margin="0,4,0,10" Text="Free-at-last-check, acquired on the studio account and available on disk are separate states. Open a listing on Fab for current pricing and licence terms; acquisitions happen in your own browser and Epic account."/>
+                <ItemsControl x:Name="FabList">
+                  <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <Border Style="{StaticResource Card}" Width="270" Margin="0,0,14,14">
+                        <StackPanel>
+                          <local:PreviewImage Reference="{Binding Preview}" Height="150" DecodeWidth="540"/>
+                          <StackPanel Margin="12">
+                            <TextBlock Text="{Binding Kind}" Style="{StaticResource Eyebrow}"/>
+                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="14" TextWrapping="Wrap" Margin="0,2"/>
+                            <TextBlock Text="{Binding Description}" Style="{StaticResource Small}"/>
+                            <TextBlock Text="{Binding Formats}" Style="{StaticResource Small}" Margin="0,4,0,0"/>
+                            <TextBlock Text="{Binding PriceLine}" Style="{StaticResource Small}" Margin="0,6,0,0"/>
+                            <TextBlock Text="{Binding LicenceLine}" Style="{StaticResource Small}"/>
+                            <TextBlock Text="{Binding AccountLine}" Style="{StaticResource Small}"/>
+                            <TextBlock Text="{Binding DiskLine}" Style="{StaticResource Small}"/>
+                            <WrapPanel Margin="0,8,0,0">
+                              <Button Style="{StaticResource LinkButton}" Content="Open Fab listing ↗" Tag="{Binding Url}" Click="OnCardAction" Margin="0,0,14,0"/>
+                              <Button Style="{StaticResource LinkButton}" Content="{Binding AcquiredToggleText}" Tag="{Binding Id}" Click="OnToggleAcquired" Margin="0,0,14,0"/>
+                              <Button Style="{StaticResource LinkButton}" Content="Map local file…" Tag="{Binding Id}" Click="OnMapLocal" Margin="0,0,14,0"/>
+                              <Button Style="{StaticResource LinkButton}" Content="Open local file" Tag="{Binding Id}" Click="OnOpenLocal" IsEnabled="{Binding LocalExists}"/>
+                            </WrapPanel>
+                          </StackPanel>
+                        </StackPanel>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <DockPanel Margin="0,18,0,4">
+                  <Button DockPanel.Dock="Right" Style="{StaticResource QuietButton}" Content="Import coverage" Click="OnCoverage"/>
+                  <TextBlock Text="Source collections" FontSize="20" FontWeight="SemiBold"/>
+                </DockPanel>
+                <TextBlock Style="{StaticResource Small}" Text="Each collection keeps its original source links. Pending collections have no browseable assets yet." Margin="0,0,0,10"/>
+                <ItemsControl x:Name="CollectionList">
+                  <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <Border Style="{StaticResource Card}" Width="270" Margin="0,0,14,14" Padding="12">
+                        <StackPanel>
+                          <TextBlock Text="{Binding Status}" Style="{StaticResource Eyebrow}" TextWrapping="Wrap"/>
+                          <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14" TextWrapping="Wrap" Margin="0,2"/>
+                          <TextBlock Text="{Binding CountText}" Style="{StaticResource Small}"/>
+                          <Button Style="{StaticResource LinkButton}" Content="Browse collection" Tag="{Binding Key}" Click="OnBrowseCollection" Visibility="{Binding BrowseVisibility}" Margin="0,6,0,0"/>
+                        </StackPanel>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </ScrollViewer>
+          </Grid>
+        </Grid>
+      </ScrollViewer>
+
+      <!-- Release / sync status -->
+      <Border Grid.Row="2" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="28,8">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <ProgressBar x:Name="SyncProgress" Width="160" Height="6" Visibility="Collapsed" Foreground="{StaticResource Clay}" Background="{StaticResource Pale}" BorderThickness="0" Margin="0,0,10,0" VerticalAlignment="Center"/>
+            <Button x:Name="CancelSync" Style="{StaticResource QuietButton}" Content="Cancel" Click="OnCancelSync" Visibility="Collapsed"/>
+            <Button x:Name="RefreshNow" Style="{StaticResource QuietButton}" Content="Refresh now" Click="OnRefreshNow" ToolTip="Check the studio's published catalogue (F5)"/>
+            <Button Style="{StaticResource QuietButton}" Content="Channel coverage" Click="OnCoverage"/>
+          </StackPanel>
+          <TextBlock x:Name="StatusLine" Style="{StaticResource Small}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"><Run Text="narrative.models"/><Run Text=" / Narrative Design Studio" Foreground="{StaticResource Stone}"/></TextBlock>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

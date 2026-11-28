@@ -1,0 +1,110 @@
+[
+  {
+    "section": "model",
+    "key": "6135973.65b6ac637b1db",
+    "name": "Hallway",
+    "type": "model",
+    "category": "Chairs & Stools",
+    "availability": "archive",
+    "action": "Open archive post",
+    "url": "https://t.me/nookstudio/345",
+    "channel": "Nook Studio",
+    "linkCheck": "public post readable"
+  },
+  {
+    "section": "scene",
+    "key": "ch2549271708-m359",
+    "name": "Model BEDROOM CORONA",
+    "type": "scene",
+    "category": "Full scenes",
+    "availability": "archive",
+    "action": "Open archive post",
+    "url": "https://t.me/nookstudio/363",
+    "channel": "Nook Studio",
+    "linkCheck": "public post readable"
+  },
+  {
+    "section": "material_texture",
+    "key": "2034043.5b4634a904d56",
+    "name": "Bricklaying 447",
+    "type": "material_texture",
+    "category": "Materials & Textures",
+    "availability": "archive",
+    "action": "Open archive post",
+    "url": "https://t.me/nookstudio/656",
+    "channel": "Nook Studio",
+    "linkCheck": "public post readable"
+  },
+  {
+    "section": "hdri",
+    "key": "shared-1495206648-2436",
+    "name": "Spherical HDRI Map 53",
+    "type": "hdri",
+    "category": "HDRI",
+    "availability": "preview",
+    "action": "Open source post",
+    "url": "https://t.me/Oasis3d/2436",
+    "channel": "3D Oasis ( 3dsMax | 3d Модели | Corona | Vray )",
+    "linkCheck": "public post readable"
+  },
+  {
+    "section": "revit",
+    "key": "web-revitone-2871",
+    "name": "TAISHA pendant fixtures",
+    "type": "revit",
+    "category": "Lighting",
+    "availability": "archive",
+    "action": "Open archive post",
+    "url": "https://t.me/RevitOne/2872",
+    "channel": "RevitOne",
+    "linkCheck": "public post readable"
+  },
+  {
+    "section": "app",
+    "key": "shared-1755696001-1276",
+    "name": "RhinoArtisan 6.4",
+    "type": "app",
+    "category": "Applications",
+    "availability": "preview",
+    "action": "Open source post",
+    "url": "https://t.me/cgplugdump/1276",
+    "channel": "CG plugins",
+    "linkCheck": "public post readable"
+  },
+  {
+    "section": "course",
+    "key": "shared-1375941084-722",
+    "name": "3ds Max Modeling Course",
+    "type": "course",
+    "category": "Courses",
+    "availability": "preview",
+    "action": "Open source post",
+    "url": "https://t.me/install3d/722",
+    "channel": "3D Pro Software",
+    "linkCheck": "public post readable"
+  },
+  {
+    "section": "plugin_script",
+    "key": "shared-1375941084-715",
+    "name": "Corona 11 Renderer Plugin",
+    "type": "plugin_script",
+    "category": "Plugins & scripts",
+    "availability": "preview",
+    "action": "Open source post",
+    "url": "https://t.me/install3d/715",
+    "channel": "3D Pro Software",
+    "linkCheck": "public post readable"
+  },
+  {
+    "section": "unknown",
+    "key": "ch1495206648-m8469",
+    "name": "Unnamed model · 3D Oasis ( 3dsMax | 3d Модели | Corona | Vray ) · post 8469",
+    "type": "unknown",
+    "category": "Other",
+    "availability": "preview",
+    "action": "View preview post",
+    "url": "https://t.me/Oasis3d/8469",
+    "channel": "3D Oasis ( 3dsMax | 3d Модели | Corona | Vray )",
+    "linkCheck": "public post readable"
+  }
+]

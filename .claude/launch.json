@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/serve.cjs", "8765", "narrative.models"],
+      "port": 8765,
+      "url": "http://localhost:8765"
+    }
+  ]
+}

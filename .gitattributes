@@ -1,0 +1,4 @@
+# Staff sync validates the bytes of the deployed JSON data.
+dist/*.json text eol=lf
+dist/shared-library/manifest.json text eol=lf
+dist/shared-library/*.gz binary

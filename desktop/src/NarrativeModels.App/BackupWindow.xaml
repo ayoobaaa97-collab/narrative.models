@@ -1,0 +1,24 @@
+<Window x:Class="NarrativeModels.App.BackupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Backup &amp; restore — narrative.models" Width="620" SizeToContent="Height" ResizeMode="NoResize"
+        Background="{StaticResource Paper}" Foreground="{StaticResource Ink}" FontSize="13" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+  <StackPanel Margin="28,22,28,24">
+    <TextBlock Text="YOUR WORKSPACE" Style="{StaticResource Eyebrow}"/>
+    <TextBlock Style="{StaticResource SerifTitle}" FontSize="36" Text="Keep your selections."/>
+    <TextBlock Style="{StaticResource Small}" FontSize="13" Margin="0,4,0,12" Text="Export favourites, projects, notes and unresolved references before changing PCs or Windows accounts. The backup uses the website's version 2 format, so it also restores in the browser."/>
+    <WrapPanel>
+      <Button Style="{StaticResource DarkButton}" Content="Export workspace backup ↓" Click="OnExport" Margin="0,0,8,0"/>
+      <Button Style="{StaticResource OutlineButton}" Content="Restore a backup…" Click="OnRestore"/>
+    </WrapPanel>
+    <TextBlock Style="{StaticResource Small}" Margin="0,8,0,0" Text="Restore merges references and projects. Existing favourites and project items are retained, so restoring the same file twice is safe. Backups contain no model archives."/>
+    <TextBlock x:Name="Status" TextWrapping="Wrap" Margin="0,8,0,0" FontWeight="SemiBold"/>
+    <Separator Margin="0,18" Background="{StaticResource Line}"/>
+    <TextBlock Text="CATALOGUE SNAPSHOT" Style="{StaticResource Eyebrow}"/>
+    <TextBlock Style="{StaticResource Small}" FontSize="13" Margin="0,4,0,10" Text="For a PC without internet: export the verified catalogue release from this PC and import it on the other. The snapshot is checked file by file before it is activated. It contains no workspace data."/>
+    <WrapPanel>
+      <Button Style="{StaticResource OutlineButton}" Content="Export catalogue snapshot…" Click="OnExportSnapshot" Margin="0,0,8,0"/>
+      <Button Style="{StaticResource OutlineButton}" Content="Import catalogue snapshot…" Click="OnImportSnapshot"/>
+    </WrapPanel>
+  </StackPanel>
+</Window>

@@ -1,0 +1,586 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-28",
+  "policy": "Usernames are recorded only when verified from an existing catalogue source URL or the native Telegram channel identity. Unverified channels keep their last successful cursor (none yet) and are reported as inaccessible/pending, never guessed.",
+  "channels": [
+    {
+      "name": "3D Oasis ( 3dsMax | 3d Модели | Corona | Vray )",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Partial public snapshot",
+      "telegram": {
+        "username": "Oasis3d",
+        "channelId": "1495206648",
+        "identityVerified": true
+      },
+      "weeklyCheck": "public web preview (t.me/s/Oasis3d)"
+    },
+    {
+      "name": "Voxel studios 3D Object",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Imported shared snapshot",
+      "telegram": {
+        "username": null,
+        "channelId": "1068223477",
+        "identityVerified": true
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "3D Model & CG-News",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Pending import",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "3Dline.net",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Imported shared snapshot",
+      "telegram": {
+        "username": null,
+        "channelId": "1243836877",
+        "identityVerified": true
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "Premium PBR Lab",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Pending import",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "Free 3DSky",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Imported shared snapshot",
+      "telegram": {
+        "username": null,
+        "channelId": "1647260698",
+        "identityVerified": true
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "Reem Models Pro ®",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Export unavailable",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "Red Models Pro",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Pending import",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "3dsMax Collection",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Pending import",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "SNOWBEST3D.PRO.MODELS",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Pending import",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "Archive_3D",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Pending import",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "3D_Blocks",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Imported shared snapshot",
+      "telegram": {
+        "username": null,
+        "channelId": "1811887579",
+        "identityVerified": true
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "WT ARCH | DESIGN",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": false,
+      "releaseStatus": "Not in release — new request",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "MotionFX",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": false,
+      "releaseStatus": "Not in release — new request",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "eng.Ali BABIKER",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": false,
+      "releaseStatus": "Not in release — new request",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "Archicad and 3dsmax group 🔷",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": false,
+      "releaseStatus": "Not in release — new request",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "3DmooD 🇺🇦 PRO 3D MODELS LIBRARY",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Pending import",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "3Dsky Black Collection 🌑",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Pending import",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "3D Game Models",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Pending import",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "Nook Studio",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Imported snapshot",
+      "telegram": {
+        "username": "nookstudio",
+        "channelId": "2549271708",
+        "identityVerified": true
+      },
+      "weeklyCheck": "public web preview (t.me/s/nookstudio)"
+    },
+    {
+      "name": "Building Information Modeling+AI",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": false,
+      "releaseStatus": "Not in release — new request",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "3D!B",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": false,
+      "releaseStatus": "Not in release — new request",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "3D Model for you!",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Imported shared snapshot",
+      "telegram": {
+        "username": null,
+        "channelId": "1359102733",
+        "identityVerified": true
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "3dsky",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Pending import",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "AID_Inspire",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": false,
+      "releaseStatus": "Not in release — new request",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)",
+      "notes": "History inaccessible in public retrieval (see resources.json). Do not substitute a similar username."
+    },
+    {
+      "name": "SketchUp Free",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Pending import",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "3DLife",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Pending import",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "3D Block Platinum 💎",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Pending import",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "3D models & plugins",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Pending import",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "🆓↪️ FAB.COM / Game Assets Club™ v3 [ ® Unreal EnGine 4 x 5 🛜 ] ↩️",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": false,
+      "releaseStatus": "Not in release — new request",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)",
+      "notes": "Third-party repost channel of Fab content. Fab listings themselves come only from the official seller pages; do not import marketplace reposts as Fab records."
+    },
+    {
+      "name": "Free Max Models",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Pending import",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "Max Premium Scene",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Imported snapshot",
+      "telegram": {
+        "username": "scene3d",
+        "channelId": "1735349118",
+        "identityVerified": true
+      },
+      "weeklyCheck": "public web preview (t.me/s/scene3d)"
+    },
+    {
+      "name": "3D Pro Models💎",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Imported shared snapshot",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "3DsMODEL va Interiyer Dizayn",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Pending import",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "MD Programs",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": false,
+      "releaseStatus": "Not in release — new request",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "R",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": false,
+      "releaseStatus": "Not in release — new request",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)",
+      "notes": "Single-letter channel name; identify the exact channel in Telegram before any check."
+    },
+    {
+      "name": "RevitOne",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Partial public snapshot",
+      "telegram": {
+        "username": "RevitOne",
+        "channelId": null,
+        "identityVerified": true
+      },
+      "weeklyCheck": "public web preview (t.me/s/RevitOne)"
+    },
+    {
+      "name": "Architecture_ 3D max models",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Pending import",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "3D_Max_Ekstrer_intrer_madellar",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Pending import",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "Free Unity Unreal Engine assets",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": false,
+      "releaseStatus": "Not in release — new request",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "AAA | Library",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Pending import",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "AAA | Programs",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": false,
+      "releaseStatus": "Not in release — new request",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "منصة العمارة \" ساف\"",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": false,
+      "releaseStatus": "Not in release — new request",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "3D blocks & scenes",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": true,
+      "releaseStatus": "Pending import",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "Revit 3ddd",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": false,
+      "releaseStatus": "Not in release — new request",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "Video and Graphics",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": false,
+      "releaseStatus": "Not in release — new request",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "𝟑𝐝 𝐦𝐚𝐱 𝐄𝐗𝐓𝐄𝐑𝐘𝐄𝐑&𝐋𝐀𝐍𝐓𝐒𝐇𝐀𝐅𝐓 𝐦𝐨𝐝𝐞𝐥𝐥𝐚𝐫",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": false,
+      "releaseStatus": "Not in release — new request",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    },
+    {
+      "name": "New Design(elredy)",
+      "requested": "2026-11-28 (owner message)",
+      "inRelease20261128": false,
+      "releaseStatus": "Not in release — new request",
+      "telegram": {
+        "username": null,
+        "channelId": null,
+        "identityVerified": false
+      },
+      "weeklyCheck": "owner-connected collector or Desktop export required (username/ID not verified)"
+    }
+  ]
+}

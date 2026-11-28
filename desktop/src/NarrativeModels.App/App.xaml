@@ -1,0 +1,165 @@
+<Application x:Class="NarrativeModels.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnMainWindowClose">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Brand.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+
+      <!-- narrative.create Material Journal palette -->
+      <Color x:Key="InkColor">#282722</Color>
+      <Color x:Key="PaperColor">#F1EDE4</Color>
+      <Color x:Key="StoneColor">#A19787</Color>
+      <Color x:Key="ClayColor">#8E4C34</Color>
+      <Color x:Key="EarthColor">#514735</Color>
+      <SolidColorBrush x:Key="Ink" Color="{StaticResource InkColor}"/>
+      <SolidColorBrush x:Key="Paper" Color="{StaticResource PaperColor}"/>
+      <SolidColorBrush x:Key="Stone" Color="{StaticResource StoneColor}"/>
+      <SolidColorBrush x:Key="Clay" Color="{StaticResource ClayColor}"/>
+      <SolidColorBrush x:Key="Earth" Color="{StaticResource EarthColor}"/>
+      <SolidColorBrush x:Key="Muted" Color="#62594E"/>
+      <SolidColorBrush x:Key="Line" Color="#D7D0C3"/>
+      <SolidColorBrush x:Key="Pale" Color="#EAE4D8"/>
+      <SolidColorBrush x:Key="Surface" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="LinkBrush" Color="#81452F"/>
+
+      <FontFamily x:Key="Manrope">pack://application:,,,/Assets/Fonts/#Manrope</FontFamily>
+      <FontFamily x:Key="InstrumentSerif">pack://application:,,,/Assets/Fonts/#Instrument Serif</FontFamily>
+
+      <Style TargetType="{x:Type Window}">
+        <Setter Property="FontFamily" Value="{StaticResource Manrope}"/>
+      </Style>
+      <Style x:Key="FocusRing">
+        <Setter Property="Control.Template">
+          <Setter.Value>
+            <ControlTemplate><Rectangle Margin="-3" Stroke="{StaticResource Clay}" StrokeThickness="2.5" RadiusX="6" RadiusY="6"/></ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <Style x:Key="BaseButton" TargetType="Button">
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="Padding" Value="12,7"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.86"/></Trigger>
+                <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.45"/></Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style TargetType="Button" BasedOn="{StaticResource BaseButton}"/>
+      <Style x:Key="DarkButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+        <Setter Property="Background" Value="{StaticResource Ink}"/>
+        <Setter Property="Foreground" Value="{StaticResource Paper}"/>
+      </Style>
+      <Style x:Key="OutlineButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+        <Setter Property="Background" Value="{StaticResource Surface}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+      </Style>
+      <Style x:Key="QuietButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+        <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+      </Style>
+      <Style x:Key="LinkButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+        <Setter Property="Foreground" Value="{StaticResource LinkBrush}"/>
+        <Setter Property="Padding" Value="0,2"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <TextBlock x:Name="t" Text="{TemplateBinding Content}" TextWrapping="Wrap" Padding="{TemplateBinding Padding}"/>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="t" Property="TextDecorations" Value="Underline"/></Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="t" Property="TextDecorations" Value="Underline"/></Trigger>
+                <Trigger Property="IsEnabled" Value="False"><Setter TargetName="t" Property="Foreground" Value="{StaticResource Muted}"/></Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="NavButton" TargetType="RadioButton">
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="RadioButton">
+              <Border x:Name="b" Background="Transparent" CornerRadius="7" Padding="10,7" Margin="0,1">
+                <ContentPresenter/>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Pale}"/></Trigger>
+                <Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Surface}"/></Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="TabButton" TargetType="RadioButton" BasedOn="{StaticResource NavButton}">
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="RadioButton">
+              <Border x:Name="b" BorderThickness="0,0,0,2" BorderBrush="Transparent" Padding="2,8" Margin="0,0,22,0">
+                <ContentPresenter TextElement.FontWeight="SemiBold"/>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Ink}"/></Trigger>
+                <Trigger Property="IsChecked" Value="False"><Setter Property="Foreground" Value="{StaticResource Muted}"/></Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style TargetType="TextBox">
+        <Setter Property="Padding" Value="8,6"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+        <Setter Property="Background" Value="{StaticResource Surface}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+      </Style>
+      <Style TargetType="ComboBox">
+        <Setter Property="Padding" Value="8,6"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="MinWidth" Value="150"/>
+        <Setter Property="Margin" Value="0,0,8,0"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+      </Style>
+      <Style x:Key="Eyebrow" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      </Style>
+      <Style x:Key="Small" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+      </Style>
+      <Style x:Key="SerifTitle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource InstrumentSerif}"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      </Style>
+      <Style x:Key="Card" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource Surface}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="9"/>
+      </Style>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

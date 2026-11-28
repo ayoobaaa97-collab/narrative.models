@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>NarrativeModels.App</RootNamespace>
+    <AssemblyName>NarrativeModels</AssemblyName>
+    <AssemblyTitle>narrative.models</AssemblyTitle>
+    <ApplicationIcon>Assets\narrative-models.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SigningState Condition="'$(SigningState)' == ''">Internal build - unsigned</SigningState>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="SigningState" Value="$(SigningState)" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\Fonts\*.ttf" />
+    <Resource Include="Assets\narrative-models.ico" />
+    <None Include="Assets\Fonts\*.txt" CopyToOutputDirectory="PreserveNewest" Link="licenses\%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NarrativeModels.Core\NarrativeModels.Core.csproj" />
+  </ItemGroup>
+</Project>

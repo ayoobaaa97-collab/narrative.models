@@ -1,0 +1,10 @@
+updater-runs/
+node_modules/
+.telegram-collector/
+*.session
+*.session-journal
+.upload-hold/
+import_audit/
+__pycache__/
+*.pyc
+.claude/settings.local.json
