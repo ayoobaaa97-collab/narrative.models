@@ -34,20 +34,22 @@
   const imageInput = (label, action, multiple = false) =>
     '<label class="studio-file">' + label + '<input type="file" accept="image/png,image/jpeg,image/webp,image/avif" data-studio="' + action + '"' + (multiple ? ' multiple' : '') + '></label>';
 
+  const areaLinks = () => ['models', 'moodboard', 'sketchup', 'max', 'revit'].map(name => q('#' + name + 'AreaLink'));
   function setArea(moveFocus = false) {
-    const showBoard = location.hash === '#moodboard';
+    const name = location.hash.slice(1);
+    const showBoard = name === 'moodboard';
+    const production = ['sketchup', 'max', 'revit'].includes(name);
+    const catalogue = !showBoard && !production;
     board.hidden = !showBoard;
-    q('#workspace').hidden = showBoard;
-    q('.site-header .type-nav').hidden = showBoard;
-    q('.site-header .search').hidden = showBoard;
-    q('.site-header .header-actions').hidden = showBoard;
-    q('.utility-links').hidden = showBoard;
-    q('#studioSkip').href = showBoard ? '#studioBoard' : '#workspace';
-    for (const link of [q('#modelsAreaLink'), q('#moodboardAreaLink')]) {
-      link.removeAttribute('aria-current');
-    }
-    q(showBoard ? '#moodboardAreaLink' : '#modelsAreaLink').setAttribute('aria-current', 'page');
-    if (moveFocus) q(showBoard ? '#studioBoard' : '#workspace').focus({ preventScroll: true });
+    q('#studioProduction').hidden = !production;
+    q('#workspace').hidden = !catalogue;
+    for (const selector of ['.site-header .type-nav', '.site-header .search', '.site-header .header-actions', '.utility-links']) q(selector).hidden = !catalogue;
+    const target = production ? '#studioProduction' : showBoard ? '#studioBoard' : '#workspace';
+    q('#studioSkip').href = target;
+    for (const link of areaLinks()) link.removeAttribute('aria-current');
+    q('#' + (production ? name : showBoard ? 'moodboard' : 'models') + 'AreaLink').setAttribute('aria-current', 'page');
+    if (production) window.NarrativeProduction?.render();
+    if (moveFocus) q(target).focus({ preventScroll: true });
   }
 
   async function saveBoard() {
@@ -180,6 +182,7 @@
   }
 
   function renderBoard() {
+    window.NarrativeProduction?.render();
     const oldUrls = urls;
     urls = [];
     oldUrls.forEach(link => URL.revokeObjectURL(link));
@@ -630,6 +633,7 @@
       }
       p.id = id();
       delete p.catalogueId;
+      if (p.workflow) { p.workflow.approval = null; p.workflow.outputs = {}; }
       p.roomId = p.rooms.some(r => r.id === p.roomId) ? p.roomId : p.rooms[0]?.id || '';
       workspace.boards.push(p);
       workspace.projectId = p.id;
@@ -640,11 +644,12 @@
   }
 
   q('#studioSkip').addEventListener('click', event => {
-    if (board.hidden) return;
+    const target = !q('#studioProduction').hidden ? q('#studioProduction') : !board.hidden ? board : null;
+    if (!target) return;
     event.preventDefault();
-    board.focus();
+    target.focus();
   });
-  for (const link of [q('#modelsAreaLink'), q('#moodboardAreaLink')]) {
+  for (const link of areaLinks()) {
     link.addEventListener('click', () => requestAnimationFrame(() => {
       setArea(true);
       window.scrollTo(0, 0);
@@ -707,6 +712,11 @@
     event.target.value = '';
     restoreBoard(file);
   });
+  window.NarrativeStudio = {
+    current, projects: () => workspace.boards, save: saveBoard,
+    select(value) { workspace.projectId = workspace.boards.some(p => p.id === value) ? value : ''; refresh(); },
+    backup: () => exportProject('backup')
+  };
   setArea();
   db.then(storage => {
     const request = storage.transaction('boards').objectStore('boards').get('workspace');

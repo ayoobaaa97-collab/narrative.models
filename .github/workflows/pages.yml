@@ -30,6 +30,7 @@ jobs:
       - run: node scripts/build_moodboard_rules.cjs --check
       - run: node scripts/check_moodboard.cjs
       - run: node scripts/check_studio_workspace.cjs
+      - run: node scripts/check_studio_workflow.cjs
 
   deploy:
     needs: check
