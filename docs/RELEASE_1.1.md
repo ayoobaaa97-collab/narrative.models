@@ -50,7 +50,8 @@
   - The headline total shows 163,748 immediately.
   - No horizontal overflow at 375 px.
 - Desktop: **42/42 tests pass**, including the full-release import (163,748 records in 34 s) and tree filtering. "white desk" returns 6,212 results on both the desktop app and the website.
-- Installer `desktop/artifacts/narrative.models-1.1.0-win-x64-studio-signed-setup.exe`, SHA-256 `df5b0a0df89decc4d9b945e11057e1305dcbe874b49a36832aca7a1d920e830e`. The signature and DigiCert timestamp are present on both the app and the installer. 43/43 tests passed in the release build.
+- Installer `desktop/artifacts/narrative.models-1.1.0-win-x64-studio-signed-setup.exe`, SHA-256 `5599afd6929a07197e67d3ab556fd463250d5855d8da488c6a0b8267997420ca`. The signature and DigiCert timestamp are present on both the app and the installer. 43/43 tests passed in the release build.
 - **Published:** https://ayoobaaa97-collab.github.io/narrative.models/ is live (GitHub Pages via Actions). Its `desktop-release.json` is byte-identical to the repository's. In the browser it loads all 163,748 entries and the category tree.
 - **End-to-end:** a fresh Windows profile running the 1.1.0 build synced from the live GitHub Pages feed in 50 s and got 163,748 records with the tree (Sofas 8,928, Pendant lights 12,052, matching the website).
-- **Upgrade from 1.0.0:** a PC whose settings still hold the old production address is moved to the GitHub Pages feed automatically. A custom address is kept. This is covered by a test.
+- **Upgrade from 1.0.0:** a PC whose settings still hold the old production address is moved to the GitHub Pages feed automatically and checks it at that launch. A custom address is kept. This is covered by a test.
+- **Installed on the owner's PC (28 Nov 2026):** upgraded in place from the earlier test install. The update downloaded 66 changed files and reused 161 (incremental). Active release `88cbaae75d60` has 163,748 records with the category tree.

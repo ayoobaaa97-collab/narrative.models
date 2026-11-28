@@ -26,7 +26,11 @@ public sealed class AppSettings
         AppSettings s;
         try { s = File.Exists(file) ? JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(file)) ?? new() : new(); }
         catch { s = new(); }
-        if (LegacyDefaultUrls.Contains(s.ReleaseUrl, StringComparer.OrdinalIgnoreCase)) s.ReleaseUrl = DefaultReleaseUrl;
+        if (LegacyDefaultUrls.Contains(s.ReleaseUrl, StringComparer.OrdinalIgnoreCase))
+        {
+            s.ReleaseUrl = DefaultReleaseUrl;
+            s.LastCheckAttempt = null;   // new publisher: check at this launch rather than waiting a week
+        }
         return s;
     }
 

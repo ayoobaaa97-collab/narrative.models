@@ -66,8 +66,10 @@ public class SettingsTests
     {
         var dir = Fixtures.TempDir("settings");
         var legacy = Path.Combine(dir, "a.json");
-        File.WriteAllText(legacy, "{\"ReleaseUrl\":\"https://narrative-model-library-trial.yobyob97.chatgpt.site/desktop-release.json\"}");
-        Assert.Equal(AppSettings.DefaultReleaseUrl, AppSettings.Load(legacy).ReleaseUrl);
+        File.WriteAllText(legacy, "{\"ReleaseUrl\":\"https://narrative-model-library-trial.yobyob97.chatgpt.site/desktop-release.json\",\"LastCheckAttempt\":\"2026-11-28T10:00:00+03:00\"}");
+        var migrated = AppSettings.Load(legacy);
+        Assert.Equal(AppSettings.DefaultReleaseUrl, migrated.ReleaseUrl);
+        Assert.True(migrated.CheckDue(DateTimeOffset.Parse("2026-11-28T11:00:00+03:00")));   // checks the new publisher at once
         var custom = Path.Combine(dir, "b.json");
         File.WriteAllText(custom, "{\"ReleaseUrl\":\"https://studio.example/desktop-release.json\"}");
         Assert.Equal("https://studio.example/desktop-release.json", AppSettings.Load(custom).ReleaseUrl);
