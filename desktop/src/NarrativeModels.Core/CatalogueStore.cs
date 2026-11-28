@@ -14,6 +14,8 @@ public sealed record CatalogueQuery
     public string Text { get; init; } = "";
     public string Section { get; init; } = "all";
     public string Category { get; init; } = "";
+    /// <summary>Category tree filter: "g:Group" or "s:Group › Sub".</summary>
+    public string Tree { get; init; } = "";
     public string ChannelKey { get; init; } = "";
     public string Tag { get; init; } = "";
     public string Renderer { get; init; } = "";
@@ -22,13 +24,14 @@ public sealed record CatalogueQuery
     public string Availability { get; init; } = "";
     public string Sort { get; init; } = "newest";
     public IReadOnlyCollection<string>? OnlyKeys { get; init; }
-    public bool HasFilters => Text.Trim().Length > 0 || Category.Length > 0 || ChannelKey.Length > 0 || Tag.Length > 0 || Renderer.Length > 0 || Room.Length > 0 || Review.Length > 0 || Availability.Length > 0;
+    public bool HasFilters => Text.Trim().Length > 0 || Tree.Length > 0 || Category.Length > 0 || ChannelKey.Length > 0 || Tag.Length > 0 || Renderer.Length > 0 || Room.Length > 0 || Review.Length > 0 || Availability.Length > 0;
 }
 
 public sealed record AssetCard(string Key, string Name, string Type, string Section, string Category, string Subcategory, string Image,
-    string Channel, int SourceCount, string ActionUrl, string ActionLabel, string Review, bool Conflict, string TagsLine)
+    string Channel, int SourceCount, string ActionUrl, string ActionLabel, string Review, bool Conflict, string TagsLine, string TreeGroup = "", string TreeSub = "")
 {
-    public string CardCategory => Type == "model" ? Category : Taxonomy.TypeLabel(Type);
+    public string CardCategory => TreeSub.Length > 0 && TreeGroup != "Unclassified" ? TreeSub : Type == "model" ? Category : Taxonomy.TypeLabel(Type);
+    public string TreePath => TreeGroup.Length > 0 ? TreeGroup + " › " + TreeSub : TagsLine;
     public string SourceLine => SourceCount > 1 ? $"{Channel} · {SourceCount} posts" : Channel;
     public string ReviewBadge => Conflict ? "Identity review" : Review == "needs_review" ? "To review" : "";
 }
@@ -50,6 +53,8 @@ public sealed class CatalogueStore
     /// <summary>During a first-time import: the staging database with the committed base catalogue, browseable read-only.</summary>
     public string? PreviewDb { get; private set; }
     public bool IsPreview => dbPath == null && PreviewDb != null;
+    /// <summary>A generation whose verified files are present but whose database predates this app version (rebuild offline).</summary>
+    public string? LocalRebuildSource { get; private set; }
 
     public CatalogueStore(AppPaths paths) => this.paths = paths;
 
@@ -75,6 +80,12 @@ public sealed class CatalogueStore
                 dbPath = db; Active = p;
                 if (label == "previous") { RecoveryNote = "The newest local catalogue was damaged; the previous complete release was restored."; WritePointer(CurrentFile, p); }
                 return true;
+            }
+            catch (OutdatedCatalogueException e)
+            {
+                var folder = Path.Combine(paths.Catalogue, p.Folder);
+                if (LocalRebuildSource == null && File.Exists(Path.Combine(folder, "desktop-release.json"))) LocalRebuildSource = folder;
+                paths.Log($"Generation {label} needs a rebuild: {e.Message}");
             }
             catch (Exception e) { paths.Log($"Generation {label} unusable: {e.Message}"); }
         }
@@ -179,7 +190,7 @@ public sealed class CatalogueStore
     void Activate(string staging, string revision)
     {
         PreviewDb = null;
-        var folder = "gen-" + revision[..12] + "-" + DateTime.UtcNow.ToString("yyyyMMddHHmmss");
+        var folder = "gen-" + revision[..12] + "-" + DateTime.UtcNow.ToString("yyyyMMddHHmmss") + "-" + Guid.NewGuid().ToString("N")[..4];
         for (var attempt = 1; ; attempt++)
         {
             SqliteConnection.ClearAllPools();
@@ -257,6 +268,9 @@ public sealed class CatalogueStore
         void P(string n, object v) => ps.Add(new SqliteParameter(n, v));
         if (q.Section != "all") { where.Add("a.section=$section"); P("$section", q.Section); }
         if (q.Category.Length > 0) { where.Add("a.category=$category"); P("$category", q.Category); }
+        if (q.Tree.StartsWith("g:")) { where.Add("a.tree_group=$tg"); P("$tg", q.Tree[2..]); }
+        else if (q.Tree.StartsWith("s:") && q.Tree.IndexOf(TreeSep, StringComparison.Ordinal) > 2)
+        { var parts = q.Tree[2..].Split(TreeSep, 2); where.Add("a.tree_group=$tg AND a.tree_sub=$ts"); P("$tg", parts[0]); P("$ts", parts[1]); }
         if (q.ChannelKey.Length > 0) { where.Add("a.rowid IN (SELECT rowid FROM asset_channels WHERE channel_key=$channel)"); P("$channel", q.ChannelKey); }
         if (q.Tag.Length > 0) { where.Add("a.rowid IN (SELECT rowid FROM asset_tags WHERE tag=$tag)"); P("$tag", q.Tag); }
         if (q.Room.Length > 0) { where.Add("a.rowid IN (SELECT rowid FROM asset_rooms WHERE room=$room)"); P("$room", q.Room); }
@@ -279,14 +293,14 @@ public sealed class CatalogueStore
         var total = Convert.ToInt32(count.ExecuteScalar());
         ct.ThrowIfCancellationRequested();
         var order = q.Sort == "name" ? " ORDER BY a.name COLLATE NOCASE, a.rowid" : " ORDER BY a.date DESC, a.rowid";
-        using var cmd = new SqliteCommand("SELECT key,name,type,section,category,subcategory,image,channel,source_count,action_url,action_label,review,conflict,tags_line FROM assets a" + where + order + " LIMIT $limit OFFSET $offset", c);
+        using var cmd = new SqliteCommand("SELECT key,name,type,section,category,subcategory,image,channel,source_count,action_url,action_label,review,conflict,tags_line,ifnull(tree_group,''),ifnull(tree_sub,'') FROM assets a" + where + order + " LIMIT $limit OFFSET $offset", c);
         cmd.Parameters.AddRange(ps.Select(p => new SqliteParameter(p.ParameterName, p.Value)));
         cmd.Parameters.AddWithValue("$limit", limit); cmd.Parameters.AddWithValue("$offset", offset);
         var list = new List<AssetCard>(limit);
         using var r = cmd.ExecuteReader();
         while (r.Read())
             list.Add(new AssetCard(r.GetString(0), r.GetString(1), r.GetString(2), r.GetString(3), r.GetString(4), r.GetString(5), r.GetString(6),
-                r.GetString(7), r.GetInt32(8), r.GetString(9), r.GetString(10), r.GetString(11), r.GetInt32(12) == 1, r.GetString(13)));
+                r.GetString(7), r.GetInt32(8), r.GetString(9), r.GetString(10), r.GetString(11), r.GetInt32(12) == 1, r.GetString(13), r.GetString(14), r.GetString(15)));
         ct.ThrowIfCancellationRequested();
         return (total, list);
     }, ct);
@@ -341,6 +355,24 @@ public sealed class CatalogueStore
     public List<Facet> Categories(string section) => section == "all"
         ? Facets("SELECT category,count(*) FROM assets GROUP BY category ORDER BY category")
         : Facets("SELECT category,count(*) FROM assets WHERE section=$s GROUP BY category ORDER BY category", null, new SqliteParameter("$s", section));
+
+    public const string TreeSep = " › ";
+
+    /// <summary>Category tree for a section: groups in catalogue order, subcategories by size with "Other…" last.</summary>
+    public List<(string Group, int Count, List<(string Sub, int Count)> Subs)> Tree(string section)
+    {
+        using var c = Connect();
+        var order = Meta(c, "treeOrder").Split('\u001f').ToList();
+        var cmd = new SqliteCommand("SELECT tree_group,tree_sub,count(*) FROM assets" + (section == "all" ? "" : " WHERE section=$s") + " GROUP BY tree_group,tree_sub", c);
+        cmd.Parameters.AddWithValue("$s", section);
+        var rows = new List<(string G, string S, int N)>();
+        using (var r = cmd.ExecuteReader()) while (r.Read()) rows.Add((r.IsDBNull(0) ? "Unclassified" : r.GetString(0), r.IsDBNull(1) ? "Needs review" : r.GetString(1), r.GetInt32(2)));
+        static int Last(string s) => s.StartsWith("Other") || s.StartsWith("Needs") || s.StartsWith("Miscellaneous") ? 1 : 0;
+        return rows.GroupBy(x => x.G)
+            .OrderBy(g => order.IndexOf(g.Key) is var i && i >= 0 ? i : 999).ThenBy(g => g.Key)
+            .Select(g => (g.Key, g.Sum(x => x.N), g.OrderBy(x => Last(x.S)).ThenByDescending(x => x.N).ThenBy(x => x.S).Select(x => (x.S, x.N)).ToList()))
+            .ToList();
+    }
 
     public List<Facet> Channels() => Facets("SELECT c.key||char(31)||c.name, count(*) FROM asset_channels ac JOIN channels c ON c.key=ac.channel_key GROUP BY c.key ORDER BY c.name")
         .Select(f => { var p = f.Value.Split('\u001f'); return new Facet(p[0], p[1], f.Count); }).ToList();

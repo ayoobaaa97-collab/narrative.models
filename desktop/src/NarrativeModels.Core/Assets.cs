@@ -48,6 +48,11 @@ public sealed class NormalizedAsset
     public string SoftwareVersion { get; init; } = "";
     public IReadOnlyList<(string Label, string Value)> SoftwareRows { get; init; } = [];
     public int DetailShard { get; init; } = -1;
+    /// <summary>Category tree v2 placement (group › subcategory) with its recorded rule evidence.</summary>
+    public string TreeGroup { get; init; } = "Unclassified";
+    public string TreeSub { get; init; } = "Needs review";
+    public string TreeEvidence { get; init; } = "";
+    public string TreePath => TreeGroup + " › " + TreeSub;
     public required string SearchText { get; init; }
     public IEnumerable<string> ChannelKeys => Sources.Select(s => s.Key).Distinct();
     public SourceRef? PrimarySource(string? channelKey = null) => Sources.FirstOrDefault(s => s.Key == channelKey) ?? Sources.FirstOrDefault();
@@ -148,7 +153,10 @@ public static partial class AssetNormalizer
         var claimed = Uniq(modelIds.Concat(Arr(x["claimedModelIds"]).Select(Scalar)).Concat(Arr(x["sourceModelIds"]).Select(Scalar)));
         var caption = Str(x["caption"]);
         var name = FirstNonEmpty(Str(x["name"]), "Unnamed source asset");
-        var search = Text.IndexedText(string.Join(' ', new[] { name, key }.Concat(modelIds).Concat(verifiedSourceIds)
+        var tree = x["tree"] as JsonObject;
+        var treeGroup = FirstNonEmpty(Str(tree?["group"]), "Unclassified");
+        var treeSub = FirstNonEmpty(Str(tree?["sub"]), "Needs review");
+        var search = Text.IndexedText(string.Join(' ', new[] { name, key, treeGroup, treeSub }.Concat(modelIds).Concat(verifiedSourceIds)
             .Concat([category, Str(x["category"]), sub, Taxonomy.TypeLabel(type)]).Concat(tags).Concat(rooms)
             .Concat([renderer, caption, Str(x["searchText"]), string.Join(" | ", archiveNames)]).Concat(sources.Select(s => s.Channel))));
         var evidence = Arr(x["classificationEvidence"]).OfType<JsonObject>().Select(e => new Evidence(Str(e["kind"]), Str(e["text"]))).ToList();
@@ -171,6 +179,7 @@ public static partial class AssetNormalizer
             Caption = caption, ClassificationConfidence = FirstNonEmpty(Str(x["classificationConfidence"]), Str(x["classificationconfidence"])),
             ClassificationReason = Str(x["classificationReason"]), DownloadStatus = downloadStatus, SoftwareVersion = Str(x["softwareVersion"]),
             SoftwareRows = softwareRows, DetailShard = detailMatch.Success ? int.Parse(detailMatch.Groups[1].Value) : -1, SearchText = search,
+            TreeGroup = treeGroup, TreeSub = treeSub, TreeEvidence = Str(tree?["evidence"]),
         };
     }
 
@@ -233,7 +242,13 @@ public static partial class AssetNormalizer
             ["searchText"] = Str(row[12]),
         };
         if (row.Count > 13 && Str(row[13]).Length > 0) o["classificationReason"] = Str(row[13]);
-        if (row.Count > 14) o["extraFields"] = new JsonArray(row.Skip(14).Select(n => n?.DeepClone()).ToArray());
+        // Append-only field 14/15: category tree node and its evidence (dictionaries.tree / dictionaries.treeEvidence).
+        if (row.Count > 14 && row[14] is JsonValue tv && tv.TryGetValue<int>(out var node) && node >= 0 && node < m.Tree.Count)
+        {
+            var treeEv = row.Count > 15 && row[15] is JsonValue evv && evv.TryGetValue<int>(out var ei) && ei >= 0 && ei < m.TreeEvidence.Count ? m.TreeEvidence[ei] : "";
+            o["tree"] = new JsonObject { ["group"] = m.Tree[node].Group, ["sub"] = m.Tree[node].Sub, ["evidence"] = treeEv };
+        }
+        if (row.Count > 16) o["extraFields"] = new JsonArray(row.Skip(16).Select(n => n?.DeepClone()).ToArray());
         return o;
     }
 
@@ -282,6 +297,9 @@ public sealed class SharedManifest
     public int ImportedRecords { get; init; }
     public int QuarantinedRecords { get; init; }
     public int TotalCatalogueRecords { get; init; }
+    public IReadOnlyList<(string Group, string Sub)> Tree { get; init; } = [];
+    public IReadOnlyList<string> TreeEvidence { get; init; } = [];
+    public IReadOnlyList<string> TreeGroupOrder { get; init; } = [];
 
     static readonly Regex ShardName = new(@"^(index|details)-\d{3}\.json\.gz$");
 
@@ -309,6 +327,9 @@ public sealed class SharedManifest
             Channels = (d["channels"] as JsonArray ?? []).OfType<JsonObject>()
                 .Select(c => new SharedChannel(c["id"]?.ToString() ?? "", c["title"]?.GetValue<string>() ?? "Unknown channel")).ToList(),
             IndexFiles = Files("indexFiles"), DetailFiles = Files("detailFiles"),
+            Tree = (d["tree"] as JsonArray ?? []).OfType<JsonArray>().Select(t => (t[0]?.GetValue<string>() ?? "Unclassified", t[1]?.GetValue<string>() ?? "Needs review")).ToList(),
+            TreeEvidence = (d["treeEvidence"] as JsonArray ?? []).Select(v => v?.GetValue<string>() ?? "").ToList(),
+            TreeGroupOrder = (n["treeOrder"] as JsonArray ?? []).OfType<JsonObject>().Select(t => t["group"]?.GetValue<string>() ?? "").ToList(),
             ImportedRecords = n["importedRecords"]?.GetValue<int>() ?? 0,
             QuarantinedRecords = n["quarantinedRecords"]?.GetValue<int>() ?? 0,
             TotalCatalogueRecords = n["totalCatalogueRecords"]?.GetValue<int>() ?? 0,

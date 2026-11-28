@@ -41,6 +41,21 @@
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
+          <TextBlock x:Name="TreeLabel" Text="Categories" Style="{StaticResource Eyebrow}" Margin="10,16,0,6"/>
+          <ScrollViewer x:Name="TreeScroll" MaxHeight="340" VerticalScrollBarVisibility="Auto" Focusable="False">
+            <ItemsControl x:Name="TreeList">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <RadioButton GroupName="tree" Style="{StaticResource NavButton}" IsChecked="{Binding IsActive, Mode=OneWay}" Tag="{Binding Value}" Click="OnTreeItem" AutomationProperties.Name="{Binding Label}">
+                    <DockPanel Margin="{Binding Indent}">
+                      <TextBlock DockPanel.Dock="Right" Text="{Binding CountText}" Foreground="{StaticResource Muted}" FontSize="11" VerticalAlignment="Center"/>
+                      <TextBlock Text="{Binding Label}" FontWeight="{Binding Weight}" FontSize="12.5" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                  </RadioButton>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
           <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,1" Margin="0,18,0,0" Padding="10,8">
             <StackPanel>
               <Button Style="{StaticResource LinkButton}" Content="Quixel Megascans" Click="OnQuixel" FontWeight="SemiBold"/>
@@ -125,7 +140,7 @@
                 </DockPanel>
               </Border>
               <WrapPanel Margin="0,10,0,0">
-                <ComboBox x:Name="CategoryFilter" SelectionChanged="OnFilterChanged" AutomationProperties.Name="Filter by category" DisplayMemberPath="Label" MaxWidth="260"/>
+                <ComboBox x:Name="CategoryFilter" SelectionChanged="OnFilterChanged" AutomationProperties.Name="Filter by category" DisplayMemberPath="Label" MaxWidth="280"/>
                 <ComboBox x:Name="ChannelFilter" SelectionChanged="OnFilterChanged" AutomationProperties.Name="Filter by channel" DisplayMemberPath="Label" MaxWidth="260"/>
                 <ComboBox x:Name="MaterialFilter" SelectionChanged="OnFilterChanged" AutomationProperties.Name="Filter by material or style" DisplayMemberPath="Label" MaxWidth="240"/>
                 <Button x:Name="MoreFiltersButton" Style="{StaticResource OutlineButton}" Content="More filters" Click="OnMoreFilters" Margin="0,0,8,0"/>
@@ -133,10 +148,12 @@
                   <ComboBoxItem Content="Newest first" Tag="newest" IsSelected="True"/>
                   <ComboBoxItem Content="Name A–Z" Tag="name"/>
                 </ComboBox>
-                <Button x:Name="DensityComfortable" Style="{StaticResource OutlineButton}" Content="▦" ToolTip="Comfortable gallery" AutomationProperties.Name="Comfortable gallery" Click="OnDensity" Tag="comfortable" Margin="0,0,4,0"/>
-                <Button x:Name="DensityCompact" Style="{StaticResource OutlineButton}" Content="▥" ToolTip="Compact gallery" AutomationProperties.Name="Compact gallery" Click="OnDensity" Tag="compact"/>
+                <Button x:Name="DensitySmall" Style="{StaticResource OutlineButton}" Content="S" MinWidth="36" ToolTip="Small cards" AutomationProperties.Name="Small cards" Click="OnDensity" Tag="small" Margin="0,0,4,0"/>
+                <Button x:Name="DensityMedium" Style="{StaticResource OutlineButton}" Content="M" MinWidth="36" ToolTip="Medium cards" AutomationProperties.Name="Medium cards" Click="OnDensity" Tag="medium" Margin="0,0,4,0"/>
+                <Button x:Name="DensityLarge" Style="{StaticResource OutlineButton}" Content="L" MinWidth="36" ToolTip="Large cards" AutomationProperties.Name="Large cards" Click="OnDensity" Tag="large"/>
               </WrapPanel>
               <WrapPanel x:Name="MoreFilters" Visibility="Collapsed" Margin="0,8,0,0">
+                <ComboBox x:Name="SourceCategoryFilter" SelectionChanged="OnFilterChanged" AutomationProperties.Name="Source category" DisplayMemberPath="Label" MaxWidth="240"/>
                 <ComboBox x:Name="RendererFilter" SelectionChanged="OnFilterChanged" AutomationProperties.Name="Renderer" DisplayMemberPath="Label"/>
                 <ComboBox x:Name="RoomFilter" SelectionChanged="OnFilterChanged" AutomationProperties.Name="Room" DisplayMemberPath="Label"/>
                 <ComboBox x:Name="ReviewFilter" SelectionChanged="OnFilterChanged" AutomationProperties.Name="Review status" DisplayMemberPath="Label"/>
@@ -185,7 +202,7 @@
                                 <TextBlock Text="{Binding Card.Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
                               </Button>
                               <TextBlock Text="{Binding Card.SourceLine}" Style="{StaticResource Small}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
-                              <TextBlock Text="{Binding Card.TagsLine}" Style="{StaticResource Small}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Visibility="{Binding DetailVisibility}"/>
+                              <TextBlock Text="{Binding Card.TreePath}" Style="{StaticResource Small}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Visibility="{Binding DetailVisibility}"/>
                               <DockPanel Margin="0,6,0,0">
                                 <TextBlock DockPanel.Dock="Right" Text="{Binding Card.ReviewBadge}" Style="{StaticResource Small}" FontSize="11"/>
                                 <Button Style="{StaticResource LinkButton}" Content="{Binding ActionText}" Click="OnCardAction" Tag="{Binding Card.ActionUrl}" IsEnabled="{Binding HasAction}" FontSize="12"/>

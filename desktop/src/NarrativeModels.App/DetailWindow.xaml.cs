@@ -45,6 +45,7 @@ public partial class DetailWindow : Window
 
         var primary = asset.PrimarySource(channelKey);
         Fact(Facts, "Asset type", Taxonomy.TypeLabel(asset.Type));
+        Fact(Facts, "Category", asset.TreePath + (asset.Category.Length > 0 && asset.Category != asset.TreeSub ? "  ·  source category: " + asset.Category : ""));
         if (asset.Shared && asset.SourceCategory.Length > 0 && asset.SourceCategory != asset.Category) Fact(Facts, "Source category", asset.SourceCategory + " (as published by the source; kept alongside the catalogue category)");
         Fact(Facts, "Source", primary == null ? "Source unavailable" : primary.Channel + (FormatDate(primary.Date.Length > 0 ? primary.Date : asset.Date) is { Length: > 0 } d ? " · posted " + d : ""));
         Fact(Facts, "Renderer", asset.Renderer);
@@ -93,6 +94,8 @@ public partial class DetailWindow : Window
         CopyArchive.Content = asset.AssociatedArchiveNames.Count > 1 ? "Copy archive filenames" : "Copy archive filename";
 
         Caption.Text = asset.Caption.Length > 0 ? asset.Caption : "No original caption retained.";
+        if (asset.TreeEvidence.Length > 0)
+            Evidence.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4), Text = $"category tree · {asset.TreePath} — {asset.TreeEvidence}. Rule-based placement; not visually reviewed." });
         foreach (var ev in asset.ClassificationEvidence)
             Evidence.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4), Inlines = { new System.Windows.Documents.Run(ev.Kind.Replace('_', ' ')) { FontWeight = FontWeights.SemiBold }, new System.Windows.Documents.Run(" · " + ev.Text) } });
         if (asset.ClassificationReason.Length > 0 && !asset.ClassificationEvidence.Any(e => e.Text == asset.ClassificationReason))

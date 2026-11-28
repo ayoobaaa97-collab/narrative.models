@@ -20,6 +20,17 @@ public sealed class SectionItem
     public bool IsActive { get; set; }
 }
 
+public sealed class TreeItemVm
+{
+    public required string Value { get; init; }
+    public required string Label { get; init; }
+    public string CountText { get; init; } = "";
+    public bool IsActive { get; init; }
+    public bool IsSub { get; init; }
+    public Thickness Indent => new(IsSub ? 16 : 0, 0, 0, 0);
+    public FontWeight Weight => IsSub ? FontWeights.Normal : FontWeights.SemiBold;
+}
+
 public sealed class CardVm(AssetCard card, double imageHeight, bool fav, bool selected, bool comfortable)
 {
     static readonly Brush Ink = new SolidColorBrush(Color.FromRgb(0x28, 0x27, 0x22));
@@ -121,7 +132,18 @@ public partial class MainWindow : Window
     async void OnLoaded(object? sender, RoutedEventArgs e)
     {
         ApplyResponsiveLayout();
-        if (Catalogue.Open())
+        if (!Catalogue.Open() && Catalogue.LocalRebuildSource is { } rebuild)
+        {
+            // Upgraded from an older app version: rebuild the local catalogue from its own verified files (works offline).
+            ShowEmpty("Updating your local catalogue", "This version adds the category tree. Your saved release is being rebuilt from the files already on this PC; no download is needed.", showRetry: false);
+            var lastCheck = Services.Settings.LastCheckAttempt;
+            await RunSync(silent: false, source: new FolderReleaseSource(rebuild));
+            Services.Settings.LastCheckAttempt = lastCheck;   // a local rebuild is not this week's update check
+            weeklyTimer.Start();
+            if (catalogueReady && Services.Settings.CheckDue(DateTimeOffset.Now)) await RunSync(silent: true);
+            return;
+        }
+        if (catalogueReady || Catalogue.Active != null)
         {
             OnCatalogueReady();
             if (Catalogue.RecoveryNote != null) SetStatus(Catalogue.RecoveryNote);
@@ -273,7 +295,7 @@ public partial class MainWindow : Window
     void SetFilterPlaceholders()
     {
         suppressFilterEvents = true;
-        foreach (var (box, label) in new[] { (CategoryFilter, "All categories"), (ChannelFilter, "All channels"), (MaterialFilter, "All materials & styles"), (RendererFilter, "All renderers"), (RoomFilter, "All rooms") })
+        foreach (var (box, label) in new[] { (CategoryFilter, "All categories"), (SourceCategoryFilter, "All source categories"), (ChannelFilter, "All channels"), (MaterialFilter, "All materials & styles"), (RendererFilter, "All renderers"), (RoomFilter, "All rooms") })
         { box.ItemsSource = new List<Facet> { new("", label, 0) }; box.SelectedIndex = 0; }
         ReviewFilter.ItemsSource = new List<Facet> { new("", "All review states", 0) }.Concat(Taxonomy.Reviews.Select(kv => new Facet(kv.Key, kv.Value, 0))).ToList();
         AvailabilityFilter.ItemsSource = new List<Facet> { new("", "All source types", 0) }.Concat(Taxonomy.Availability.Select(kv => new Facet(kv.Key, kv.Value, 0))).ToList();
@@ -303,12 +325,47 @@ public partial class MainWindow : Window
     /// <summary>Changing sections refreshes the category options valid for that section (app.js populateCategories()).</summary>
     void PopulateCategories()
     {
-        var current = (CategoryFilter.SelectedItem as Facet)?.Value ?? "";
-        var list = WithAll("All categories", Catalogue.Categories(section));
         var was = suppressFilterEvents; suppressFilterEvents = true;
+        var currentSource = (SourceCategoryFilter.SelectedItem as Facet)?.Value ?? "";
+        var sources = WithAll("All source categories", Catalogue.Categories(section));
+        SourceCategoryFilter.ItemsSource = sources;
+        SourceCategoryFilter.SelectedItem = sources.FirstOrDefault(f => f.Value == currentSource) ?? sources[0];
+        // Category tree v2: groups and their subcategories, valid for the selected section.
+        var current = (CategoryFilter.SelectedItem as Facet)?.Value ?? "";
+        tree = Catalogue.Tree(section);
+        var list = new List<Facet> { new("", "All categories", 0) };
+        foreach (var (g, n, subs) in tree)
+        {
+            list.Add(new Facet("g:" + g, $"{g} ({n:N0})", n));
+            foreach (var (s, c) in subs) list.Add(new Facet("s:" + g + CatalogueStore.TreeSep + s, $"      {s} ({c:N0})", c));
+        }
         CategoryFilter.ItemsSource = list;
         CategoryFilter.SelectedItem = list.FirstOrDefault(f => f.Value == current) ?? list[0];
         suppressFilterEvents = was;
+        RenderTree();
+    }
+
+    List<(string Group, int Count, List<(string Sub, int Count)> Subs)> tree = [];
+
+    void RenderTree()
+    {
+        var sel = Sel(CategoryFilter);
+        var activeGroup = sel.Length > 2 ? sel[2..].Split(CatalogueStore.TreeSep)[0] : "";
+        var items = new List<TreeItemVm> { new() { Value = "", Label = "All categories", CountText = tree.Sum(t => t.Count).ToString("N0"), IsActive = sel.Length == 0 } };
+        foreach (var (g, n, subs) in tree)
+        {
+            items.Add(new TreeItemVm { Value = "g:" + g, Label = (activeGroup == g ? "▾ " : "▸ ") + g, CountText = n.ToString("N0"), IsActive = sel == "g:" + g });
+            if (activeGroup == g)
+                foreach (var (s, c) in subs) items.Add(new TreeItemVm { Value = "s:" + g + CatalogueStore.TreeSep + s, Label = s, CountText = c.ToString("N0"), IsSub = true, IsActive = sel == "s:" + g + CatalogueStore.TreeSep + s });
+        }
+        TreeList.ItemsSource = items;
+    }
+
+    void OnTreeItem(object sender, RoutedEventArgs e)
+    {
+        var value = (string)((FrameworkElement)sender).Tag;
+        CategoryFilter.SelectedItem = (CategoryFilter.ItemsSource as List<Facet>)?.FirstOrDefault(f => f.Value == value);
+        if (view == "collections") SetView("browse");
     }
 
     void RenderSections()
@@ -324,7 +381,7 @@ public partial class MainWindow : Window
 
     CatalogueQuery CurrentQuery() => new()
     {
-        Text = SearchBox.Text, Section = section, Category = Sel(CategoryFilter), ChannelKey = Sel(ChannelFilter), Tag = Sel(MaterialFilter),
+        Text = SearchBox.Text, Section = section, Tree = Sel(CategoryFilter), Category = Sel(SourceCategoryFilter), ChannelKey = Sel(ChannelFilter), Tag = Sel(MaterialFilter),
         Renderer = Sel(RendererFilter), Room = Sel(RoomFilter), Review = Sel(ReviewFilter), Availability = Sel(AvailabilityFilter),
         Sort = (SortBox.SelectedItem as ComboBoxItem)?.Tag as string ?? "newest",
         OnlyKeys = view == "favourites" ? Workspace.Favourites.ToList() : null,
@@ -338,7 +395,8 @@ public partial class MainWindow : Window
         var ct = searchCts.Token;
         var q = CurrentQuery();
         UpdateChips(q);
-        SectionTitle.Text = view == "favourites" ? "Your favourites" : Taxonomy.SectionLabel(section);
+        var treeSel = Sel(CategoryFilter);
+        SectionTitle.Text = treeSel.Length > 2 ? treeSel[2..].Split(CatalogueStore.TreeSep).Last() : view == "favourites" ? "Your favourites" : Taxonomy.SectionLabel(section);
         try
         {
             var (n, page) = await Catalogue.SearchAsync(q, 0, PageSize, ct);
@@ -374,7 +432,7 @@ public partial class MainWindow : Window
     int Columns()
     {
         var width = Math.Max(300, GalleryHost.ActualWidth - 20);
-        var cardWidth = Workspace.Density == "comfortable" ? 270 : 196;
+        var cardWidth = Workspace.Density switch { "small" => 150, "large" => 290, _ => 210 };
         return Math.Max(1, (int)((width + 14) / (cardWidth + 14)));
     }
 
@@ -382,15 +440,15 @@ public partial class MainWindow : Window
     {
         var cols = Columns();
         var width = Math.Max(300, GalleryHost.ActualWidth - 20);
-        var imageHeight = Math.Floor((width + 14) / cols - 14) * (Workspace.Density == "comfortable" ? 0.82 : 0.9);
-        var comfortable = Workspace.Density == "comfortable";
+        var imageHeight = Math.Floor((width + 14) / cols - 14);
+        var comfortable = Workspace.Density != "small";
         var project = Workspace.ActiveProject;
         var vms = loaded.Select(c => new CardVm(c, imageHeight, Workspace.Favourites.Contains(c.Key), project.Items.ContainsKey(c.Key), comfortable)).ToList();
         rows.Clear();
         for (var i = 0; i < vms.Count; i += cols) rows.Add(new RowVm { Cards = vms.Skip(i).Take(cols).ToList(), Columns = cols });
         if (scrollTop && rows.Count > 0) Gallery.ScrollIntoView(rows[0]);
-        DensityComfortable.BorderBrush = comfortable ? (Brush)FindResource("Ink") : (Brush)FindResource("Line");
-        DensityCompact.BorderBrush = !comfortable ? (Brush)FindResource("Ink") : (Brush)FindResource("Line");
+        foreach (var (b, d) in new[] { (DensitySmall, "small"), (DensityMedium, "medium"), (DensityLarge, "large") })
+        { var on = Workspace.Density == d; b.Background = (Brush)FindResource(on ? "Ink" : "Surface"); b.Foreground = (Brush)FindResource(on ? "Paper" : "Ink"); }
     }
 
     void RenderResultState(CatalogueQuery q)
@@ -428,7 +486,7 @@ public partial class MainWindow : Window
 
     void UpdateChips(CatalogueQuery q)
     {
-        var extra = new[] { q.Renderer, q.Room, q.Review, q.Availability }.Count(v => v.Length > 0);
+        var extra = new[] { q.Category, q.Renderer, q.Room, q.Review, q.Availability }.Count(v => v.Length > 0);
         MoreFiltersButton.Content = extra > 0 ? $"More filters ({extra})" : "More filters";
         ClearFilters.Visibility = q.HasFilters ? Visibility.Visible : Visibility.Collapsed;
     }
@@ -486,7 +544,7 @@ public partial class MainWindow : Window
         if (e.Key == Key.Enter) { searchDebounce.Stop(); Refresh(); }
     }
 
-    void OnFilterChanged(object sender, SelectionChangedEventArgs e) { if (!suppressFilterEvents && IsLoaded) Refresh(); }
+    void OnFilterChanged(object sender, SelectionChangedEventArgs e) { if (!suppressFilterEvents && IsLoaded) { if (sender == CategoryFilter) RenderTree(); Refresh(); } }
 
     void OnMoreFilters(object sender, RoutedEventArgs e) => MoreFilters.Visibility = MoreFilters.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
 
@@ -494,15 +552,16 @@ public partial class MainWindow : Window
     {
         suppressFilterEvents = true;
         SearchBox.Text = "";
-        foreach (var box in new[] { CategoryFilter, ChannelFilter, MaterialFilter, RendererFilter, RoomFilter, ReviewFilter, AvailabilityFilter }) box.SelectedIndex = 0;
+        foreach (var box in new[] { CategoryFilter, SourceCategoryFilter, ChannelFilter, MaterialFilter, RendererFilter, RoomFilter, ReviewFilter, AvailabilityFilter }) box.SelectedIndex = 0;
         suppressFilterEvents = false;
+        RenderTree();
         searchDebounce.Stop();
         Refresh();
     }
 
     void OnDensity(object sender, RoutedEventArgs e)
     {
-        Workspace.Density = (string)((FrameworkElement)sender).Tag;
+        Workspace.Density = WorkspaceStore.NormaliseDensity((string)((FrameworkElement)sender).Tag);
         Workspace.Save();
         BuildRows(scrollTop: false);
     }
@@ -664,7 +723,7 @@ public partial class MainWindow : Window
         RenderSections();
         suppressFilterEvents = true;
         SearchBox.Text = "";
-        foreach (var box in new[] { CategoryFilter, MaterialFilter, RendererFilter, RoomFilter, ReviewFilter, AvailabilityFilter }) box.SelectedIndex = 0;
+        foreach (var box in new[] { CategoryFilter, SourceCategoryFilter, MaterialFilter, RendererFilter, RoomFilter, ReviewFilter, AvailabilityFilter }) box.SelectedIndex = 0;
         PopulateCategories();
         ChannelFilter.SelectedItem = (ChannelFilter.ItemsSource as List<Facet>)?.FirstOrDefault(f => f.Value == key);
         suppressFilterEvents = false;

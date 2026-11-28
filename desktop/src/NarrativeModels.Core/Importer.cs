@@ -12,7 +12,7 @@ public sealed record CatalogueStats(int Total, int BaseRecords, int SharedRecord
 /// </summary>
 public static class CatalogueImporter
 {
-    public const int DbSchema = 1;
+    public const int DbSchema = 2;   // 2: category tree columns
 
     public static byte[] ReadDecoded(string folder, string relPath) =>
         ReleaseInventory.Decode(File.ReadAllBytes(Path.Combine(folder, relPath.Replace('/', Path.DirectorySeparatorChar))));
@@ -27,8 +27,8 @@ public static class CatalogueImporter
         var tx = db.BeginTransaction();
         var commands = new List<SqliteCommand>();
         Created = commands;
-        var insert = Prepare(db, tx, "INSERT INTO assets(key,name,type,section,category,source_category,subcategory,review,renderer,availability,date,image,shared,conflict,model_id,channel,action_url,action_label,detail_shard,raw,tags_line,source_count) VALUES($key,$name,$type,$section,$category,$scat,$sub,$review,$renderer,$avail,$date,$image,$shared,$conflict,$mid,$channel,$aurl,$alabel,$shard,$raw,$tags,$scount)",
-            "$key", "$name", "$type", "$section", "$category", "$scat", "$sub", "$review", "$renderer", "$avail", "$date", "$image", "$shared", "$conflict", "$mid", "$channel", "$aurl", "$alabel", "$shard", "$raw", "$tags", "$scount");
+        var insert = Prepare(db, tx, "INSERT INTO assets(key,name,type,section,category,source_category,subcategory,review,renderer,availability,date,image,shared,conflict,model_id,channel,action_url,action_label,detail_shard,raw,tags_line,source_count,tree_group,tree_sub) VALUES($key,$name,$type,$section,$category,$scat,$sub,$review,$renderer,$avail,$date,$image,$shared,$conflict,$mid,$channel,$aurl,$alabel,$shard,$raw,$tags,$scount,$tg,$ts)",
+            "$key", "$name", "$type", "$section", "$category", "$scat", "$sub", "$review", "$renderer", "$avail", "$date", "$image", "$shared", "$conflict", "$mid", "$channel", "$aurl", "$alabel", "$shard", "$raw", "$tags", "$scount", "$tg", "$ts");
         var fts = Prepare(db, tx, "INSERT INTO assets_fts(rowid,text) VALUES($rowid,$text)", "$rowid", "$text");
         var tag = Prepare(db, tx, "INSERT OR IGNORE INTO asset_tags(tag,rowid) VALUES($a,$r)", "$a", "$r");
         var room = Prepare(db, tx, "INSERT OR IGNORE INTO asset_rooms(room,rowid) VALUES($a,$r)", "$a", "$r");
@@ -52,6 +52,7 @@ public static class CatalogueImporter
             var tagsLine = string.Join(" · ", a.Tags.Take(3));
             p["$tags"].Value = tagsLine.Length > 0 ? tagsLine : a.Subcategory.Length > 0 ? a.Subcategory : Taxonomy.TypeLabel(a.Type);
             p["$scount"].Value = a.Sources.Count;
+            p["$tg"].Value = a.TreeGroup; p["$ts"].Value = a.TreeSub;
             insert.ExecuteNonQuery();
             fts.Parameters["$rowid"].Value = rowid; fts.Parameters["$text"].Value = a.SearchText; fts.ExecuteNonQuery();
             foreach (var t in a.Tags.Distinct()) { tag.Parameters["$a"].Value = t; tag.Parameters["$r"].Value = rowid; tag.ExecuteNonQuery(); }
@@ -144,11 +145,12 @@ public static class CatalogueImporter
         Meta("schema", DbSchema); Meta("revision", revision); Meta("importedAt", DateTimeOffset.UtcNow.ToString("o"));
         Meta("baseRecords", baseCount); Meta("sharedRecords", shared); Meta("quarantined", manifest.QuarantinedRecords);
         Meta("fabListings", fab?.Count ?? 0); Meta("sharedOrigin", manifest.Origin);
+        Meta("treeOrder", string.Join("\u001f", manifest.TreeGroupOrder));
         tx.Commit();
         tx.Dispose();
         Created = null;
         progress?.Report(new("Indexing", 1, 1));
-        Exec(db, "CREATE INDEX ix_assets_section_date ON assets(section,date DESC); CREATE INDEX ix_assets_date ON assets(date DESC); CREATE INDEX ix_assets_key ON assets(key); CREATE INDEX ix_assets_category ON assets(section,category); INSERT INTO assets_fts(assets_fts) VALUES('optimize'); ANALYZE;");
+        Exec(db, "CREATE INDEX ix_assets_section_date ON assets(section,date DESC); CREATE INDEX ix_assets_date ON assets(date DESC); CREATE INDEX ix_assets_key ON assets(key); CREATE INDEX ix_assets_category ON assets(section,category); CREATE INDEX ix_assets_tree ON assets(section,tree_group,tree_sub); INSERT INTO assets_fts(assets_fts) VALUES('optimize'); ANALYZE;");
         var stats = Validate(db);
         // Leave a single-file database; readers of the base-ready preview may still hold it, which is harmless.
         try { SqliteConnection.ClearAllPools(); Exec(db, "PRAGMA wal_checkpoint(TRUNCATE); PRAGMA journal_mode=DELETE;"); } catch (SqliteException) { }
@@ -160,6 +162,7 @@ public static class CatalogueImporter
     {
         long Scalar(string sql) => Convert.ToInt64(new SqliteCommand(sql, db).ExecuteScalar() ?? 0);
         string Meta(string k) => new SqliteCommand($"SELECT value FROM meta WHERE key='{k}'", db).ExecuteScalar() as string ?? "0";
+        if (Meta("schema") != DbSchema.ToString()) throw new OutdatedCatalogueException($"Local catalogue schema {Meta("schema")} predates schema {DbSchema}.");
         var total = (int)Scalar("SELECT count(*) FROM assets");
         if (Scalar("SELECT count(DISTINCT key) FROM assets") != total) throw new InvalidDataException("Catalogue keys are not unique.");
         if (Scalar("SELECT count(*) FROM assets_fts") != total) throw new InvalidDataException("Search index does not cover every record.");
@@ -183,7 +186,7 @@ public static class CatalogueImporter
         CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT) WITHOUT ROWID;
         CREATE TABLE assets(rowid INTEGER PRIMARY KEY, key TEXT NOT NULL UNIQUE, name TEXT, type TEXT, section TEXT, category TEXT, source_category TEXT,
           subcategory TEXT, review TEXT, renderer TEXT, availability TEXT, date TEXT, image TEXT, shared INTEGER, conflict INTEGER, model_id TEXT,
-          channel TEXT, action_url TEXT, action_label TEXT, detail_shard INTEGER, raw TEXT, tags_line TEXT, source_count INTEGER);
+          channel TEXT, action_url TEXT, action_label TEXT, detail_shard INTEGER, raw TEXT, tags_line TEXT, source_count INTEGER, tree_group TEXT, tree_sub TEXT);
         CREATE VIRTUAL TABLE assets_fts USING fts5(text, content='', contentless_delete=1, tokenize="unicode61 remove_diacritics 2");
         CREATE TABLE asset_tags(tag TEXT, rowid INTEGER, PRIMARY KEY(tag,rowid)) WITHOUT ROWID;
         CREATE TABLE asset_rooms(room TEXT, rowid INTEGER, PRIMARY KEY(room,rowid)) WITHOUT ROWID;
@@ -206,3 +209,6 @@ public static class CatalogueImporter
         return c;
     }
 }
+
+/// <summary>The local catalogue was built by an older app version; rebuild it from its own verified release files.</summary>
+public sealed class OutdatedCatalogueException(string message) : Exception(message);

@@ -41,7 +41,7 @@ public sealed class WorkspaceStore
     public Dictionary<string, string> LocalFiles { get; } = new();
     public HashSet<string> AcquiredListings { get; } = new();
     public string ActiveProjectId { get; set; } = "";
-    public string Density { get; set; } = "compact";
+    public string Density { get; set; } = "medium";
     public Project ActiveProject => Projects.FirstOrDefault(p => p.Id == ActiveProjectId) ?? Projects[0];
 
     public WorkspaceStore(string dbPath)
@@ -96,7 +96,7 @@ public sealed class WorkspaceStore
             while (r.Read())
             {
                 if (r.GetString(0) == "activeProjectId") ActiveProjectId = r.GetString(1);
-                if (r.GetString(0) == "density") Density = r.GetString(1) == "comfortable" ? "comfortable" : "compact";
+                if (r.GetString(0) == "density") Density = NormaliseDensity(r.GetString(1));
             }
     }
 
@@ -122,6 +122,9 @@ public sealed class WorkspaceStore
         Exec(c, "INSERT INTO kv VALUES('density',$v)", tx, ("$v", Density));
         tx.Commit();
     }
+
+    /// <summary>Card size: small, medium or large (older "compact"/"comfortable" values map to medium/large).</summary>
+    public static string NormaliseDensity(string? v) => v switch { "small" or "medium" or "large" => v, "comfortable" => "large", _ => "medium" };
 
     public static Project NewProject(string name, string? id = null) =>
         new() { Id = id ?? "p-" + DateTimeOffset.UtcNow.ToUnixTimeMilliseconds().ToString("x") + "-" + Guid.NewGuid().ToString("N")[..5], Name = string.IsNullOrWhiteSpace(name) ? "Untitled project" : name.Trim() };
