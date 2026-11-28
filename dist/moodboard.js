@@ -371,6 +371,9 @@
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
   drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) readPdf(f); });
   q('#moodboardExport').addEventListener('click', exportCsv);
+  q('#studioImportPdf')?.addEventListener('click', () => {
+    if (state) doc.dispatchEvent(new CustomEvent('studio-pdf-import', { detail: state }));
+  });
   q('#moodboardAddAll').addEventListener('click', addBest);
   q('#moodboardProject').addEventListener('change', e => {
     if (e.target.value === '__new') { const p = newProject(e.target.dataset.fresh); projects.push(p); projectId = p.id; }
@@ -388,10 +391,11 @@
     }
     if (b.dataset.mbTree) {
       q('#moodboardDialog').close();
+      if (q('#studioBoard')) location.hash = '#models';
       section = 'all'; for (const k of Object.keys(filters)) filters[k] = '';
       filters.tree = b.dataset.mbTree;
       populateCategories(); syncControls(); renderSections(); setView('browse');
-      q('#currentSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      requestAnimationFrame(() => q('#currentSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     }
   });
 })(typeof self !== 'undefined' ? self : globalThis);

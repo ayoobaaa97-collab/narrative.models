@@ -24,9 +24,15 @@ The detail view shows the original images, category, the model ID (or "claimed",
 - **Your review** and **Personal notes** in the detail view are private to your Windows account.
 - If an item is withdrawn from a later release, it stays in your project as a *retained reference*.
 
-## Moodboard reader (website)
+## Moodboard and Models (website)
+
+- Open **Moodboard**, create a project, and add rooms under their actual plan floor and label. Assemble the collage from image layers, add references and plans, and place the numbered markers for the element key.
+- Choose **Send board to Models** to browse by room and numbered element. Open an asset and choose **Add to moodboard** to link it to that element and add it to the project's catalogue shortlist.
+- Use **Print / save A3 PDF**, **Download web gallery**, or **Board backup** from the moodboard editor. Board drafts and uploaded images are held in this browser. The board backup includes uploaded images and can be restored as a separate copy.
+
+## Moodboard PDF reader (website)
 Use it to go from a moodboard to library models, zone by zone.
-1. Select **Moodboard** in the header, then choose or drop a moodboard PDF. The PDF is read inside your browser. It is never uploaded or stored.
+1. Select **Moodboard** in the header and choose **Find models from a PDF**. Choose or drop a PDF to read it inside your browser. Use **Create editable moodboard** to copy the room and element keys into a new draft.
 2. Each page gives one zone: its number and name (for example *01 / Foyer*), floor and board type. The numbered **Material + Element Key** gives the zone's elements.
 3. For every element you see:
    - its zone;

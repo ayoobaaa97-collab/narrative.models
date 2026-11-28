@@ -29,6 +29,7 @@ jobs:
       - run: node scripts/classify_candidate.cjs
       - run: node scripts/build_moodboard_rules.cjs --check
       - run: node scripts/check_moodboard.cjs
+      - run: node scripts/check_studio_workspace.cjs
 
   deploy:
     needs: check
