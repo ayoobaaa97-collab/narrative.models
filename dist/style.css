@@ -360,3 +360,66 @@ summary {cursor: pointer; font-weight: 600}
   *, *::before, *::after {transition: none !important; scroll-behavior: auto !important}
   html {scroll-behavior: auto}
 }
+
+/* ---------- Moodboard reader ---------- */
+.mb-open-button {display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 7px 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); font-size: .85rem; font-weight: 600; white-space: nowrap}
+.mb-open-button:hover {background: var(--paper)}
+#moodboardDialog {width: min(1240px,96vw); padding: 36px clamp(16px,3vw,36px) 40px}
+#moodboardDialog h2 {font-family: var(--serif); font-weight: 400; font-size: clamp(2rem,4vw,2.8rem); margin: 4px 0 8px}
+#moodboardDialog h2 span {color: var(--clay)}
+.mb-intro {max-width: 760px; color: var(--muted)}
+.mb-drop {position: relative; display: grid; gap: 4px; place-items: center; margin: 18px 0 8px; padding: 26px 16px; border: 1.5px dashed var(--line-strong); border-radius: var(--radius); background: var(--surface); text-align: center; cursor: pointer}
+.mb-drop.over, .mb-drop:hover {border-color: var(--clay); background: var(--page)}
+.mb-drop input {position: absolute; width: 1px; height: 1px; opacity: 0}
+.mb-drop:focus-within {outline: 2px solid var(--clay); outline-offset: 2px}
+.mb-drop span {color: var(--muted); font-size: .85rem}
+.mb-status {min-height: 1.4em; color: var(--earth); font-size: .875rem}
+.mb-summary {position: sticky; top: -36px; z-index: 1; margin: 0 calc(-1 * clamp(16px,3vw,36px)); padding: 12px clamp(16px,3vw,36px); background: var(--paper); border-bottom: 1px solid var(--line)}
+.mb-summary > p {margin: 0 0 8px}
+.mb-actions {display: flex; flex-wrap: wrap; gap: 8px; align-items: center}
+.mb-actions select {min-height: 40px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface)}
+.mb-schedule {margin-top: 10px}
+.mb-schedule summary {cursor: pointer; font-weight: 600; font-size: .875rem}
+.mb-schedule div {max-height: 40vh; overflow: auto; margin-top: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px}
+.mb-schedule table {width: 100%; border-collapse: collapse; font-size: .8rem}
+.mb-schedule th, .mb-schedule td {padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top}
+.mb-schedule th {position: sticky; top: 0; background: var(--well)}
+.mb-project {display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--muted)}
+.mb-project select {min-height: 40px; max-width: 260px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--ink)}
+.mb-zone {scroll-margin-top: 200px; margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line-strong)}
+.mb-zone-head {display: grid; grid-template-columns: minmax(0,260px) 1fr; gap: 20px; align-items: start; margin-bottom: 14px}
+.mb-zone-head img {width: 100%; border-radius: 8px; border: 1px solid var(--line); background: var(--surface)}
+.mb-zone-head h3 {font-family: var(--serif); font-weight: 400; font-size: 2rem; margin: 2px 0 4px}
+.mb-caption {margin: 0; color: var(--earth); font-size: .85rem; letter-spacing: .02em}
+.mb-zone-count {margin: 4px 0 0; color: var(--muted); font-size: .8rem}
+.mb-element {margin: 12px 0; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface)}
+.mb-element-head {display: flex; gap: 12px; align-items: flex-start}
+.mb-crop {width: 96px; height: 96px; object-fit: cover; border-radius: 8px; flex: none; border: 1px solid var(--line)}
+.mb-num {display: grid; place-content: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: #5f6b57; color: #fff; font-size: .78rem; font-weight: 700}
+.mb-element h4 {margin: 3px 0 2px; font-size: 1rem}
+.mb-element-head p {margin: 0; color: var(--muted); font-size: .85rem}
+.mb-tags {display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px !important}
+.mb-kind, .mb-zone-tag, .mb-chip {padding: 2px 9px; border-radius: 999px; font-size: .75rem; line-height: 1.6}
+.mb-kind {background: var(--ink); color: #fff}
+.mb-zone-tag {background: var(--pale); color: var(--earth)}
+.mb-chip {border: 1px solid var(--line-strong); background: var(--page)}
+.mb-chip:hover {border-color: var(--clay)}
+.mb-group {margin-top: 12px}
+.mb-group-head {display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin-bottom: 6px}
+.mb-node {font-weight: 600; font-size: .85rem}
+.mb-group-head small {color: var(--muted)}
+.mb-browse {margin-left: auto; color: var(--link); font-size: .8rem; font-weight: 600}
+.mb-strip {display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 8px}
+.mb-match {position: relative; min-width: 0}
+.mb-match-open {display: grid; width: 100%; gap: 4px; text-align: left; font-size: .75rem; line-height: 1.3}
+.mb-match-open img, .mb-noimg {width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: var(--well); border: 1px solid var(--line)}
+.mb-noimg {display: grid; place-content: center; color: var(--stone)}
+.mb-match-open span {display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden}
+.mb-match-open:hover span {text-decoration: underline}
+.mb-add {position: absolute; top: 5px; right: 5px; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 1px solid var(--line-strong); font-weight: 700}
+.mb-add.added {background: var(--ink); color: #fff}
+.mb-none {margin: 10px 0 0; color: var(--muted); font-size: .85rem}
+.mb-scenes {margin-top: 14px; padding: 14px; border-radius: var(--radius); background: var(--well)}
+.mb-scenes h4 {margin: 0}
+@media (max-width: 900px) {.mb-strip {grid-template-columns: repeat(3,minmax(0,1fr))} .mb-zone-head {grid-template-columns: 1fr} .mb-zone-head img {max-width: 360px}}
+@media (max-width: 640px) {.mb-open-button {padding: 7px 10px} .mb-open-button span {display: none} .mb-crop {width: 64px; height: 64px} .mb-summary {position: static}}

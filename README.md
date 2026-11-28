@@ -24,6 +24,7 @@ node scripts/validate_shared_import.cjs          # shared-library contract
 node scripts/check_catalogue_loading.cjs         # runs the deployed app.js against the data
 node scripts/build-desktop-release.cjs --check   # desktop-release.json matches the data
 node scripts/weekly-update.cjs                   # dry-run weekly source check → updater-runs/<date>/audit.html
+node scripts/check_moodboard.cjs                 # moodboard reader self-tests (synthetic fixture)
 cd desktop; ./release.ps1 -Version 1.0.0         # test, publish, build installer + SHA-256
 ```
 

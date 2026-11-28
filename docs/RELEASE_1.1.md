@@ -55,3 +55,16 @@
 - **End-to-end:** a fresh Windows profile running the 1.1.0 build synced from the live GitHub Pages feed in 50 s and got 163,748 records with the tree (Sofas 8,928, Pendant lights 12,052, matching the website).
 - **Upgrade from 1.0.0:** a PC whose settings still hold the old production address is moved to the GitHub Pages feed automatically and checks it at that launch. A custom address is kept. This is covered by a test.
 - **Installed on the owner's PC (28 Nov 2026):** upgraded in place from the earlier test install. The update downloaded 66 changed files and reused 161 (incremental). Active release `88cbaae75d60` has 163,748 records with the category tree.
+
+## Addendum: moodboard reader (28 November 2026)
+- **Moodboard** button in the website header: upload a moodboard PDF and get every element listed under its zone, placed in the category tree, with the closest library records.
+- **Privacy.** The PDF is read in the browser by PDF.js 6.5.438 (Apache-2.0, vendored in `dist/vendor/pdfjs/`). It is never uploaded or stored.
+- **Shared rules.** Placement uses the same rules as the catalogue. `scripts/build_moodboard_rules.cjs` generates `dist/moodboard-rules.js` from `scripts/taxonomy_v2.cjs`, and CI fails if that file is stale. The rules add a small moodboard vocabulary (uplight, fittings, joinery, louvres, coping…) and zone context: in a kitchen, a sink becomes a kitchen sink.
+- **Projects.** Matches can go to any project, or to a new *NI_xxx · Moodboard* project. Each project note records the zone and element. The element schedule exports as CSV.
+- **Tests.** `scripts/check_moodboard.cjs` has 20 self-tests on a synthetic fixture and runs in CI. No client moodboard content is in the repository.
+- **Checked against the NI_128 Rev02 moodboards (31 A3 pages):**
+  - 31 zones and 186 elements read; 181 placed in a library category, and the rest flagged as architectural ideas;
+  - all 186 element close-ups cut from the collage markers;
+  - CSV schedule of 186 rows;
+  - "See all" opens the category in the catalogue.
+- **Not yet in the Windows app.**

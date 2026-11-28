@@ -24,6 +24,23 @@ The detail view shows the original images, category, the model ID (or "claimed",
 - **Your review** and **Personal notes** in the detail view are private to your Windows account.
 - If an item is withdrawn from a later release, it stays in your project as a *retained reference*.
 
+## Moodboard reader (website)
+Use it to go from a moodboard to library models, zone by zone.
+1. Select **Moodboard** in the header, then choose or drop a moodboard PDF. The PDF is read inside your browser. It is never uploaded or stored.
+2. Each page gives one zone: its number and name (for example *01 / Foyer*), floor and board type. The numbered **Material + Element Key** gives the zone's elements.
+3. For every element you see:
+   - its zone;
+   - a close-up cut from the collage around its number;
+   - its kind (Furniture, Lighting, Material / finish, Architectural idea…);
+   - the library category it belongs to, with the six closest records and **See all** for the whole category.
+4. Each zone also suggests complete scenes for that type of room.
+5. In **Add to project**, choose a project or create *NI_xxx · Moodboard*. Then use **+** on a record, or **Add best match per element to project**. Each item's project note records its zone and element, for example `NI_128 · 01 Foyer · 02 Oak console + bench`.
+6. **Element schedule CSV** lists every element with its zone, category and top three matches.
+
+Things to know:
+- Matches use the library's keyword rules on the moodboard's own words. They are not visual matches, so review them before approving.
+- Moodboards built on the studio template, with a numbered key on each page, read best. Other PDFs fall back to the page's caption and text.
+
 ## Backup, restore and moving PCs
 **Backup & restore → Export workspace backup** writes a JSON file in the website's version 2 format. Restore merges it, keeps your existing items, and is safe to repeat. Web backups restore in the app and app backups restore on the web.
 

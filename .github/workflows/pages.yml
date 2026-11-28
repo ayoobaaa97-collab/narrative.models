@@ -27,6 +27,8 @@ jobs:
       - run: node scripts/check_catalogue_loading.cjs
       - run: node scripts/build-desktop-release.cjs --check
       - run: node scripts/classify_candidate.cjs
+      - run: node scripts/build_moodboard_rules.cjs --check
+      - run: node scripts/check_moodboard.cjs
 
   deploy:
     needs: check

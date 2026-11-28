@@ -301,7 +301,7 @@ function classifyTree(r) {
   return { group, sub, evidence: `source category: “${r.category || r.sourceCategory || 'none'}” (no keyword match)` };
 }
 
-module.exports = { VERSION, classifyTree, treeOrder, SECTIONS };
+module.exports = { VERSION, classifyTree, treeOrder, SECTIONS, MODEL_RULES, MATERIAL_RULES, SCENE_RULES };
 
 if (require.main === module) {
   const assert = require('node:assert/strict');
