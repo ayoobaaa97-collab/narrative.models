@@ -66,6 +66,26 @@ const lib = [
 check('ranking prefers the moodboard\'s own words', () => { const g = M.matchesFor(lib, z1.elements[0]); assert.strictEqual(g[0].top[0].x.id, 'a'); assert.strictEqual(g[1].top[0].x.id, 'c'); });
 check('architectural idea falls back to whole-word title keywords', () => { const g = M.matchesFor(lib, z1.elements[5]); assert.strictEqual(g[0].kind, 'keyword'); assert.strictEqual(g[0].top[0].x.id, 'd'); });
 
+// Published visual index (image search): every shard matches its manifest.
+const visualDir = require('path').join(__dirname, '..', 'dist', 'visual'), fs = require('fs');
+if (fs.existsSync(require('path').join(visualDir, 'manifest.json'))) {
+  const vm = JSON.parse(fs.readFileSync(require('path').join(visualDir, 'manifest.json'), 'utf8'));
+  check('visual index shards match the manifest', () => {
+    let total = 0;
+    for (const s of vm.shards) {
+      const bytes = fs.readFileSync(require('path').join(visualDir, s.vectors)), ids = JSON.parse(fs.readFileSync(require('path').join(visualDir, s.ids), 'utf8'));
+      assert.strictEqual(ids.length, s.count, s.ids);
+      assert.strictEqual(bytes.length, s.count * vm.dims, s.vectors);
+      assert.strictEqual(require('crypto').createHash('sha256').update(bytes).digest('hex'), s.sha256, s.vectors);
+      total += s.count;
+    }
+    assert.strictEqual(total, vm.count);
+    assert.strictEqual(fs.statSync(require('path').join(visualDir, vm.projection)).size, 512 * vm.dims * 4);
+    assert.strictEqual(Buffer.from(vm.mean, 'base64').length, 512 * 4);
+    assert.ok(fs.existsSync(require('path').join(__dirname, '..', 'dist', 'vendor', 'models', vm.model)), 'model file present');
+  });
+}
+
 for (const [s, n] of results) console.log(s, n);
 const failed = results.filter(r => r[0] === 'FAIL').length;
 console.log(failed ? failed + ' moodboard test(s) failed' : results.length + ' moodboard tests passed (rules ' + M.rulesVersion + ')');

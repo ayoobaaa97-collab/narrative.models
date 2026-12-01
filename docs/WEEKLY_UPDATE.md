@@ -25,6 +25,12 @@ The existing weekly task (first run 22 November 2026) belongs to the current pro
    node scripts/weekly-update.cjs --release --commit-cursors
    ```
    This runs `validate_shared_import`, `check_catalogue_loading`, `check_site`, `build-desktop-release` and then `build-desktop-release --check`. It advances cursors only for channels that were fully covered, then writes the audit.
+
+   Then update the visual index used by image search. It is incremental: only new records are embedded, at about 50 a second on the authoring PC. Thumbnails and the embedding cache stay in `%USERPROFILE%\NarrativeVisual`.
+   ```powershell
+   node scripts/list_visual_images.cjs > $env:USERPROFILE\NarrativeVisual\visual-list.jsonl
+   python scripts/build_visual_index.py
+   ```
 6. **Publish** `dist/` to the existing production project (keeping its audience), or to GitHub Pages through `.github/workflows/pages.yml`. Verify the live `desktop-release.json` revision before announcing it. Staff apps pick it up within a week, or immediately with **Refresh now**.
 
 ## Scheduling option (only after ownership moves)

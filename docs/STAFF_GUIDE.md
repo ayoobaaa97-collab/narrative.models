@@ -30,21 +30,25 @@ The detail view shows the original images, category, the model ID (or "claimed",
 - Choose **Send board to Models** to browse by room and numbered element. Open an asset and choose **Add to moodboard** to link it to that element and add it to the project's catalogue shortlist.
 - Use **Print / save A3 PDF**, **Download web gallery**, or **Board backup** from the moodboard editor. Board drafts and uploaded images are held in this browser. The board backup includes uploaded images and can be restored as a separate copy.
 
-## Moodboard PDF reader (website)
-Use it to go from a moodboard to library models, zone by zone.
-1. Select **Moodboard** in the header and choose **Find models from a PDF**. Choose or drop a PDF to read it inside your browser. Use **Create editable moodboard** to copy the room and element keys into a new draft.
+## Moodboard PDF and image reader (website)
+Use it to go from a moodboard or a reference image to library models.
+1. Select **Moodboard** in the header and choose **Find models from a PDF or image**. Choose or drop a PDF, JPG or PNG. It is read inside your browser and never uploaded. Use **Create editable moodboard** to copy the room and element keys into a new draft.
 2. Each page gives one zone: its number and name (for example *01 / Foyer*), floor and board type. The numbered **Material + Element Key** gives the zone's elements.
 3. For every element you see:
    - its zone;
    - a close-up cut from the collage around its number;
    - its kind (Furniture, Lighting, Material / finish, Architectural idea…);
+   - **Similar looking**: six records that look like the close-up, matched by image and nudged towards the element's own category;
    - the library category it belongs to, with the six closest records and **See all** for the whole category.
 4. Each zone also suggests complete scenes for that type of room.
 5. In **Add to project**, choose a project or create *NI_xxx · Moodboard*. Then use **+** on a record, or **Add best match per element to project**. Each item's project note records its zone and element, for example `NI_128 · 01 Foyer · 02 Oak console + bench`.
-6. **Element schedule CSV** lists every element with its zone, category and top three matches.
+6. **Element schedule CSV** lists every element with its zone, category, top three category matches and top two visual matches.
+
+**Images (JPG or PNG).** The whole image is searched straight away. To find one piece, such as a chair, a pendant or a stone, drag a box around it and choose **Find similar to the box**. Choose where to look (Models, Full scenes, Materials & textures, or Everything) and, optionally, type the zone, so that **+** writes it into the project note. Each search stays on the page, newest first.
 
 Things to know:
-- Matches use the library's keyword rules on the moodboard's own words. They are not visual matches, so review them before approving.
+- Category matches use the library's keyword rules on the moodboard's own words. **Similar looking** and image results compare pictures (CLIP image model) with every library preview. Neither checks size, brand or licence, so review each match before approving.
+- The first image search downloads the image model and visual index once (about 130 MB), then the browser keeps them.
 - Moodboards built on the studio template, with a numbered key on each page, read best. Other PDFs fall back to the page's caption and text.
 
 ## Backup, restore and moving PCs

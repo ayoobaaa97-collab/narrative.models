@@ -257,6 +257,106 @@
     return pdfjs;
   }
   const status = s => { q('#moodboardStatus').textContent = s; };
+
+  // ---------- visual similarity: CLIP ViT-B/32 in the browser + the dist/visual index ----------
+  // Library vectors are built by scripts/build_visual_index.py with the same model file and the same preprocessing.
+  let visualReady = null;
+  async function cachedBytes(url, label, cacheName) {
+    let cache = null;
+    try { cache = await caches.open(cacheName); } catch { /* Cache Storage unavailable: plain HTTP cache */ }
+    const hit = cache && await cache.match(url);
+    if (hit) return new Uint8Array(await hit.arrayBuffer());
+    const res = await fetch(url);
+    if (!res.ok) throw Error(label + ' could not be downloaded (' + res.status + ').');
+    const total = +res.headers.get('content-length') || 0, reader = res.body.getReader(), parts = [];
+    let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read(); if (done) break;
+      parts.push(value); got += value.length;
+      if (total > 2e6) status('Downloading ' + label + ' (once for this browser)… ' + Math.round(got / total * 100) + '%');
+    }
+    const bytes = new Uint8Array(got); let o = 0;
+    for (const p of parts) { bytes.set(p, o); o += p.length; }
+    if (cache) try { await cache.put(url, new Response(bytes, { headers: { 'content-type': 'application/octet-stream' } })); } catch { /* quota: fine */ }
+    return bytes;
+  }
+  function loadVisual() {
+    if (visualReady) return visualReady;
+    visualReady = (async () => {
+      const vb = new URL('visual/', base), res = await fetch(new URL('manifest.json', vb), { cache: 'no-cache' });
+      if (!res.ok) throw Error('The visual index has not been published yet.');
+      const man = await res.json(), idxCache = 'narrative-visual-' + man.builtAt;
+      try { for (const k of await caches.keys()) if (k.startsWith('narrative-visual-') && k !== idxCache) await caches.delete(k); } catch { /* ignore */ }
+      const ortLib = await import(new URL('vendor/ort/ort.wasm.min.mjs', base).href);
+      ortLib.env.wasm.wasmPaths = new URL('vendor/ort/', base).href;
+      ortLib.env.wasm.numThreads = root.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
+      const model = await cachedBytes(new URL('vendor/models/' + man.model, base).href, 'the image model (89 MB)', 'narrative-model-' + man.model.replace(/\W+/g, '-'));
+      status('Starting the image model…');
+      const session = await ortLib.InferenceSession.create(model, { executionProviders: ['wasm'] });
+      const mb = Math.round((man.count * man.dims) / 1e6);
+      const proj = new Float32Array((await cachedBytes(new URL(man.projection, vb).href, 'the visual index', idxCache)).buffer);
+      let loaded = 0;
+      const shards = await Promise.all(man.shards.map(async s => {
+        const [vec, ids] = await Promise.all([cachedBytes(new URL(s.vectors + '?v=' + s.sha256.slice(0, 12), vb).href, 'the visual index', idxCache), fetch(new URL(s.ids, vb)).then(r => r.json())]);
+        status('Loading the visual index (' + mb + ' MB)… ' + (++loaded) + ' of ' + man.shards.length);
+        return { vec: new Int8Array(vec.buffer), ids };
+      }));
+      const mean = new Float32Array(Uint8Array.from(atob(man.mean), c => c.charCodeAt(0)).buffer);
+      return { ort: ortLib, session, man, mean, proj, shards, dims: man.dims };
+    })();
+    visualReady.catch(() => { visualReady = null; });
+    return visualReady;
+  }
+  /** CLIP preprocessing (mirrors build_visual_index.py): shortest edge 224, centre crop 224, normalise. */
+  function pixels(src, sx, sy, sw, sh) {
+    const s = 224 / Math.min(sw, sh), w = Math.max(224, Math.round(sw * s)), h = Math.max(224, Math.round(sh * s));
+    let cur = src, cx = sx, cy = sy, cw = sw, ch = sh;
+    while (cw / 2 >= w && ch / 2 >= h) {
+      const c = doc.createElement('canvas'); c.width = Math.round(cw / 2); c.height = Math.round(ch / 2);
+      const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(cur, cx, cy, cw, ch, 0, 0, c.width, c.height);
+      cur = c; cx = 0; cy = 0; cw = c.width; ch = c.height;
+    }
+    const c = doc.createElement('canvas'); c.width = 224; c.height = 224;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high';
+    g.fillStyle = '#fff'; g.fillRect(0, 0, 224, 224);
+    g.drawImage(cur, cx, cy, cw, ch, -Math.floor((w - 224) / 2), -Math.floor((h - 224) / 2), w, h);
+    const d = g.getImageData(0, 0, 224, 224).data, out = new Float32Array(3 * 224 * 224);
+    const M = [0.48145466, 0.4578275, 0.40821073], S = [0.26862954, 0.26130258, 0.27577711], P = 224 * 224;
+    for (let i = 0; i < P; i++) for (let k = 0; k < 3; k++) out[k * P + i] = (d[i * 4 + k] / 255 - M[k]) / S[k];
+    return out;
+  }
+  async function embed(v, src, rect) {
+    const out = await v.session.run({ pixel_values: new v.ort.Tensor('float32', pixels(src, ...rect), [1, 3, 224, 224]) });
+    const e = (out.image_embeds || Object.values(out).find(t => t.dims && t.dims[1] === 512)).data, d = v.dims, r = new Float32Array(d);
+    let n = 0; for (let i = 0; i < 512; i++) n += e[i] * e[i]; n = Math.sqrt(n) || 1;
+    for (let i = 0; i < 512; i++) { const c = e[i] / n - v.mean[i], row = i * d; for (let j = 0; j < d; j++) r[j] += c * v.proj[row + j]; }
+    let m = 0; for (let j = 0; j < d; j++) m += r[j] * r[j]; m = Math.sqrt(m) || 1;
+    for (let j = 0; j < d; j++) r[j] /= m;
+    return r;
+  }
+  /** Rank library records by visual similarity; an optional category boost keeps "a sofa that looks like this" first. */
+  function similar(v, qv, { sections = null, nodes = null, limit = 18, boost = 0.05 } = {}) {
+    const d = v.dims, scale = v.man.scale, top = [];
+    for (const s of v.shards) {
+      const vec = s.vec, ids = s.ids;
+      for (let r = 0, o = 0; r < ids.length; r++, o += d) {
+        let dot = 0; for (let j = 0; j < d; j++) dot += qv[j] * vec[o + j];
+        const sc = dot / scale;
+        if (top.length >= limit && sc + boost <= top[limit - 1].s) continue;
+        const x = byId.get(ids[r]); if (!x || (sections && !sections.has(x._section))) continue;
+        const s2 = sc + (nodes && nodes.has(x._group + SEP + x._tsub) ? boost : 0);
+        if (top.length >= limit && s2 <= top[limit - 1].s) continue;
+        if (x.image && top.some(t => t.x.image === x.image)) continue;
+        let k = top.length; while (k > 0 && top[k - 1].s < s2) k--;
+        top.splice(k, 0, { x, s: s2, cos: sc }); if (top.length > limit) top.pop();
+      }
+    }
+    return top;
+  }
+  core.findSimilar = async (src, rect, opts) => {
+    const v = await loadVisual(); await waitLibrary();
+    return similar(v, await embed(v, src, rect || [0, 0, src.naturalWidth || src.width, src.naturalHeight || src.height]), opts);
+  };
   const waitLibrary = () => new Promise(resolve => {
     const ok = () => typeof data !== 'undefined' && data.length && !(typeof libraryLoading !== 'undefined' && libraryLoading);
     if (ok()) return resolve();
@@ -267,7 +367,7 @@
     const run = ++running;
     if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') { status('Choose a PDF moodboard.'); return; }
     if (file.size > 300 * 1024 * 1024) { status('This PDF is larger than the supported 300 MB.'); return; }
-    q('#moodboardResults').innerHTML = ''; q('#moodboardSummary').hidden = true;
+    q('#moodboardResults').innerHTML = ''; q('#moodboardSummary').hidden = true; imgState = null;
     status('Opening ' + file.name + ' in this browser…');
     let pdf;
     try {
@@ -296,8 +396,29 @@
       if (run !== running) return;
       try { await pictures(pdf, z); } catch { /* previews are optional */ }
     }
-    if (run === running) status('Read ' + file.name + ': ' + parsed.zones.length + ' zones, ' + parsed.zones.reduce((n, z) => n + z.elements.length, 0) + ' elements. The PDF stayed in this browser.');
+    const done = 'Read ' + file.name + ': ' + parsed.zones.length + ' zones, ' + parsed.zones.reduce((n, z) => n + z.elements.length, 0) + ' elements.';
+    if (run !== running) return;
+    await visualForPdf(run, done);
   }
+  // "Similar looking": each element's collage close-up searched visually, nudged towards its own categories.
+  async function visualForPdf(run, done) {
+    let v;
+    try { v = await loadVisual(); } catch (e) { if (run === running) status(done + ' Visual matches skipped: ' + (e.message || e) + ' The PDF stayed in this browser.'); return; }
+    await waitLibrary();
+    const els = state.zones.flatMap(z => z.elements.filter(el => el._crop).map(el => [z, el]));
+    let n = 0;
+    for (const [z, el] of els) {
+      if (run !== running) return;
+      status(done + ' Finding similar-looking pieces… ' + (++n) + ' of ' + els.length);
+      const m = el.match, nodes = new Set([...m.objects, ...m.materials, ...(m.extra || [])].map(o => o.group + SEP + o.sub));
+      const sections = new Set(m.kind === 'Material / finish' ? ['material_texture'] : ['model', 'revit', 'unknown']);
+      try { el.visual = similar(v, await embed(v, el._crop, [0, 0, el._crop.width, el._crop.height]), { sections, nodes, limit: 6 }); } catch { continue; }
+      const holder = q(`[data-mb-visual="${z.page}-${el.number}"]`); if (holder) holder.innerHTML = visualHtml(el.visual, z, el);
+      await new Promise(r => setTimeout(r, 0));
+    }
+    if (run === running) status(done + ' Similar-looking pieces found for ' + els.filter(([, el]) => el.visual).length + ' elements. The PDF stayed in this browser.');
+  }
+  const visualHtml = (list, z, el) => list && list.length ? `<div class="mb-group mb-visual-group"><div class="mb-group-head"><span class="mb-node">Similar looking</span><small>matched by image from the moodboard close-up</small></div><div class="mb-strip">${list.map(r => card(r.x, z, el)).join('')}</div></div>` : '';
   async function pictures(pdf, z) {
     const page = await pdf.getPage(z.page), scale = 1.4, v = page.getViewport({ scale });
     const canvas = doc.createElement('canvas'); canvas.width = Math.ceil(v.width); canvas.height = Math.ceil(v.height);
@@ -312,6 +433,7 @@
       const cx = m.x * scale, cy = m.y * scale, right = Math.min(z.keyX * scale - 10, canvas.width);
       const sx = Math.max(0, Math.min(cx - side / 2, right - side)), sy = Math.max(0, Math.min(cy - side / 2, canvas.height - side));
       holder.src = shot(sx, sy, side, side, 240); holder.hidden = false;
+      const c = doc.createElement('canvas'); c.width = 240; c.height = 240; c.getContext('2d').drawImage(canvas, sx, sy, side, side, 0, 0, 240, 240); el._crop = c;
     }
     page.cleanup();
   }
@@ -336,23 +458,23 @@
   }
   function render() {
     const s = state, total = s.zones.reduce((n, z) => n + z.elements.length, 0), matched = s.zones.reduce((n, z) => n + z.elements.filter(e => e.groups.some(g => g.top.length && g.kind !== 'keyword')).length, 0);
-    q('#moodboardSummary').hidden = false;
+    q('#moodboardSummary').hidden = false; q('#moodboardSummary').classList.remove('image-mode');
     q('#moodboardCounts').innerHTML = `<b>${escH(s.project || s.file)}</b> · ${s.zones.length} zones · ${total} elements · ${matched} placed in a library category`;
     const fresh = (s.project || s.file.replace(/\.pdf$/i, '')) + ' · Moodboard';
     q('#moodboardProject').innerHTML = projects.map(p => `<option value="${escH(p.id)}" ${p.id === project().id ? 'selected' : ''}>${escH(p.name)}</option>`).join('') + (projects.some(p => p.name === fresh) ? '' : `<option value="__new">+ New project “${escH(fresh)}”</option>`);
     q('#moodboardProject').dataset.fresh = fresh;
     q('#moodboardJump').innerHTML = '<option value="">Jump to zone…</option>' + s.zones.map(z => `<option value="${z.page}">${escH(z.number ? z.number + ' / ' + z.name : z.name)}</option>`).join('');
     q('#moodboardSchedule').innerHTML = `<table><thead><tr><th>Zone</th><th>#</th><th>Element</th><th>Kind</th><th>Library category</th></tr></thead><tbody>${s.zones.flatMap(z => z.elements.map(el => `<tr><td>${escH(z.number ? z.number + ' ' + z.name : z.name)}</td><td>${escH(el.number)}</td><td>${escH(el.title)}</td><td>${escH(el.match.kind)}</td><td>${escH(el.groups.filter(g => g.kind !== 'keyword').map(label).join('; ') || '—')}</td></tr>`)).join('')}</tbody></table>`;
-    q('#moodboardResults').innerHTML = s.zones.map(z => `<section class="mb-zone" id="mb-zone-${z.page}"><header class="mb-zone-head"><img data-mb-thumb="${z.page}" alt="Page ${z.page} of the moodboard" hidden><div><div class="eyebrow">${escH([z.floor, z.board && z.board + ' moodboard', 'page ' + z.page].filter(Boolean).join(' · ').toUpperCase())}</div><h3>${escH(z.number ? z.number + ' / ' + z.name : z.name)}</h3>${z.caption ? `<p class="mb-caption">${escH(z.caption)}</p>` : ''}<p class="mb-zone-count">${z.elements.length} elements${z.elements.some(e => e.inferred) ? ' · read from page text (no element key found)' : ''}</p></div></header>${z.elements.map(el => `<article class="mb-element"><div class="mb-element-head"><img class="mb-crop" data-mb-crop="${z.page}-${escH(el.number)}" alt="Element ${escH(el.number)} on the moodboard" hidden><span class="mb-num">${escH(el.number)}</span><div><h4>${escH(el.title)}</h4>${el.description ? `<p>${escH(el.description)}</p>` : ''}<p class="mb-tags"><span class="mb-kind">${escH(el.match.kind)}</span><span class="mb-zone-tag">Zone: ${escH(z.number ? z.number + ' ' + z.name : z.name)}</span>${el.match.materials.map(m => `<button class="mb-chip" data-mb-tree="${escH('s:' + m.group + SEP + m.sub)}">${escH(m.sub)}</button>`).join('')}</p></div></div>${el.groups.map(g => groupHtml(g, z, el)).join('') || '<p class="mb-none">An architectural idea with no library category. Model it in the project or brief it.</p>'}</article>`).join('')}${z.scenes && z.scenes.top.length ? `<div class="mb-scenes"><h4>Complete scenes for this zone</h4>${groupHtml({ kind: 'scene', group: z.scenes.group, sub: z.scenes.sub, term: z.scenes.term, total: z.scenes.total, top: z.scenes.top }, z, null)}</div>` : ''}</section>`).join('');
+    q('#moodboardResults').innerHTML = s.zones.map(z => `<section class="mb-zone" id="mb-zone-${z.page}"><header class="mb-zone-head"><img data-mb-thumb="${z.page}" alt="Page ${z.page} of the moodboard" hidden><div><div class="eyebrow">${escH([z.floor, z.board && z.board + ' moodboard', 'page ' + z.page].filter(Boolean).join(' · ').toUpperCase())}</div><h3>${escH(z.number ? z.number + ' / ' + z.name : z.name)}</h3>${z.caption ? `<p class="mb-caption">${escH(z.caption)}</p>` : ''}<p class="mb-zone-count">${z.elements.length} elements${z.elements.some(e => e.inferred) ? ' · read from page text (no element key found)' : ''}</p></div></header>${z.elements.map(el => `<article class="mb-element"><div class="mb-element-head"><img class="mb-crop" data-mb-crop="${z.page}-${escH(el.number)}" alt="Element ${escH(el.number)} on the moodboard" hidden><span class="mb-num">${escH(el.number)}</span><div><h4>${escH(el.title)}</h4>${el.description ? `<p>${escH(el.description)}</p>` : ''}<p class="mb-tags"><span class="mb-kind">${escH(el.match.kind)}</span><span class="mb-zone-tag">Zone: ${escH(z.number ? z.number + ' ' + z.name : z.name)}</span>${el.match.materials.map(m => `<button class="mb-chip" data-mb-tree="${escH('s:' + m.group + SEP + m.sub)}">${escH(m.sub)}</button>`).join('')}</p></div></div><div data-mb-visual="${z.page}-${escH(el.number)}">${visualHtml(el.visual, z, el)}</div>${el.groups.map(g => groupHtml(g, z, el)).join('') || '<p class="mb-none">An architectural idea with no library category. Model it in the project or brief it.</p>'}</article>`).join('')}${z.scenes && z.scenes.top.length ? `<div class="mb-scenes"><h4>Complete scenes for this zone</h4>${groupHtml({ kind: 'scene', group: z.scenes.group, sub: z.scenes.sub, term: z.scenes.term, total: z.scenes.total, top: z.scenes.top }, z, null)}</div>` : ''}</section>`).join('');
   }
   function exportCsv() {
     if (!state) return;
     const cell = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
-    const rows = [['Project', 'Zone no', 'Zone', 'Floor', 'Board', 'Page', 'Element no', 'Element', 'Description', 'Kind', 'Library category', 'Records in category', 'Match 1 ID', 'Match 1', 'Match 2 ID', 'Match 2', 'Match 3 ID', 'Match 3', 'In project']];
+    const rows = [['Project', 'Zone no', 'Zone', 'Floor', 'Board', 'Page', 'Element no', 'Element', 'Description', 'Kind', 'Library category', 'Records in category', 'Match 1 ID', 'Match 1', 'Match 2 ID', 'Match 2', 'Match 3 ID', 'Match 3', 'Visual match 1 ID', 'Visual match 1', 'Visual match 2 ID', 'Visual match 2', 'In project']];
     for (const z of state.zones) for (const el of z.elements) {
       const g = el.groups[0] || { top: [] }, top = g.top.slice(0, 3);
       rows.push([state.project, z.number, z.name, z.floor, z.board, z.page, el.number, el.title, el.description, el.match.kind, el.groups.filter(x => x.kind !== 'keyword').map(label).join('; '), g.kind === 'keyword' ? '' : g.total || 0,
-        ...[0, 1, 2].flatMap(i => top[i] ? [top[i].x.id, top[i].x.name] : ['', '']), el.groups.flatMap(x => x.top).some(r => project().items[r.x.id]) ? 'yes' : '']);
+        ...[0, 1, 2].flatMap(i => top[i] ? [top[i].x.id, top[i].x.name] : ['', '']), ...[0, 1].flatMap(i => el.visual && el.visual[i] ? [el.visual[i].x.id, el.visual[i].x.name] : ['', '']), [...el.groups.flatMap(x => x.top), ...(el.visual || [])].some(r => project().items[r.x.id]) ? 'yes' : '']);
     }
     download('\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n'), 'text/csv;charset=utf-8', (state.project || 'Moodboard') + '_Element_Schedule_' + new Date().toISOString().slice(0, 10) + '.csv');
   }
@@ -363,13 +485,74 @@
     render(); toast(n + ' best matches added to ' + project().name + ', each noted with its zone');
   }
 
+  // ---------- image search: upload a JPG / PNG, optionally box one piece, find similar-looking records ----------
+  let imgState = null;
+  const SCOPES = { model: ['Models', ['model', 'revit', 'unknown']], scene: ['Full scenes', ['scene']], material_texture: ['Materials & textures', ['material_texture']], all: ['Everything', null] };
+  const isImage = f => /^image\/(png|jpeg|webp|avif)$/.test(f.type) || /\.(png|jpe?g|webp|avif)$/i.test(f.name);
+  function pickProject(fresh) {
+    q('#moodboardProject').innerHTML = projects.map(p => `<option value="${escH(p.id)}" ${p.id === project().id ? 'selected' : ''}>${escH(p.name)}</option>`).join('') + (projects.some(p => p.name === fresh) ? '' : `<option value="__new">+ New project “${escH(fresh)}”</option>`);
+    q('#moodboardProject').dataset.fresh = fresh;
+  }
+  async function readImage(file) {
+    ++running; state = null;
+    if (file.size > 60 * 1024 * 1024) { status('This image is larger than the supported 60 MB.'); return; }
+    const url = URL.createObjectURL(file), img = new Image();
+    img.src = url;
+    try { await img.decode(); } catch { status('This image could not be opened. Use a JPG or PNG.'); return; }
+    imgState = { file: file.name, img, url, rect: null, count: 0, searches: [] };
+    const summary = q('#moodboardSummary'); summary.hidden = false; summary.classList.add('image-mode');
+    q('#moodboardCounts').innerHTML = `<b>${escH(file.name)}</b> · ${img.naturalWidth} × ${img.naturalHeight} px · image search`;
+    pickProject(file.name.replace(/\.\w+$/, '') + ' · Moodboard');
+    q('#moodboardResults').innerHTML = `<section class="mb-image"><div class="mb-image-stage" id="mbStage"><img id="mbImage" src="${url}" alt="The uploaded image" draggable="false"><div class="mb-box" hidden></div></div><div class="mb-image-side"><h3>Find similar pieces</h3><p class="local-help">Drag a box around one piece, such as a chair, a lamp or a stone, then search. Or search the whole image. The image stays in this browser.</p><label class="field-label">Look in<select id="mbImageScope">${Object.entries(SCOPES).map(([k, [l]]) => `<option value="${k}">${l}</option>`).join('')}</select></label><label class="field-label">Zone or note for the project (optional)<input id="mbImageZone" placeholder="e.g. 01 Foyer"></label><div class="mb-image-buttons"><button id="mbSearchBox" class="dark-button" disabled>Find similar to the box</button><button id="mbSearchWhole" class="outline-button">Search the whole image</button><button id="mbClearBox" class="outline-button" hidden>Clear box</button></div></div></section><div id="mbSearches"></div>`;
+    bindBox();
+    q('#mbSearchBox').onclick = () => imgState.rect && searchImage(imgState.rect);
+    q('#mbSearchWhole').onclick = () => searchImage(null);
+    q('#mbClearBox').onclick = () => { imgState.rect = null; q('#mbStage .mb-box').hidden = true; q('#mbSearchBox').disabled = true; q('#mbClearBox').hidden = true; };
+    searchImage(null);
+  }
+  function bindBox() {
+    const stage = q('#mbStage'), im = q('#mbImage'), box = stage.querySelector('.mb-box');
+    let start = null;
+    const at = (e, r) => [Math.max(0, Math.min(r.width, e.clientX - r.left)), Math.max(0, Math.min(r.height, e.clientY - r.top))];
+    stage.addEventListener('pointerdown', e => { if (e.button) return; const r = im.getBoundingClientRect(); start = { r, p: at(e, r) }; stage.setPointerCapture(e.pointerId); e.preventDefault(); });
+    stage.addEventListener('pointermove', e => {
+      if (!start) return;
+      const r = start.r, [x, y] = at(e, r), L = Math.min(start.p[0], x), T = Math.min(start.p[1], y), W = Math.abs(x - start.p[0]), H = Math.abs(y - start.p[1]);
+      box.style.cssText = `left:${L + im.offsetLeft}px;top:${T + im.offsetTop}px;width:${W}px;height:${H}px`; box.hidden = false;
+      const fx = im.naturalWidth / r.width, fy = im.naturalHeight / r.height;
+      imgState.rect = W > 10 && H > 10 ? [L * fx, T * fy, W * fx, H * fy] : null;
+    });
+    stage.addEventListener('pointerup', () => { start = null; if (!imgState.rect) box.hidden = true; q('#mbSearchBox').disabled = !imgState.rect; q('#mbClearBox').hidden = !imgState.rect; });
+  }
+  async function searchImage(rect) {
+    const s = imgState, run = running, im = s.img, r = rect || [0, 0, im.naturalWidth, im.naturalHeight], scope = q('#mbImageScope').value;
+    status('Preparing image search…');
+    let v;
+    try { v = await loadVisual(); } catch (e) { status('Image search is unavailable: ' + (e.message || e)); return; }
+    await waitLibrary();
+    if (run !== running) return;
+    status('Comparing with ' + v.man.count.toLocaleString() + ' library images…');
+    await new Promise(t => setTimeout(t, 0));
+    const top = similar(v, await embed(v, im, r), { sections: SCOPES[scope][1] && new Set(SCOPES[scope][1]), limit: 18 });
+    const c = doc.createElement('canvas'), k = 160 / Math.max(r[2], r[3]); c.width = Math.max(1, Math.round(r[2] * k)); c.height = Math.max(1, Math.round(r[3] * k));
+    c.getContext('2d').drawImage(im, r[0], r[1], r[2], r[3], 0, 0, c.width, c.height);
+    s.searches.unshift({ n: rect ? ++s.count : 0, thumb: c.toDataURL('image/jpeg', 0.85), scope, top, zone: q('#mbImageZone').value.trim() });
+    renderSearches();
+    status(top.length ? 'Found ' + top.length + ' similar ' + SCOPES[scope][0].toLowerCase() + '. Matched by image, so check sizes and details before approving.' : 'No similar records found in ' + SCOPES[scope][0].toLowerCase() + '.');
+  }
+  const imageNote = sr => [sr.zone || imgState.file, sr.n ? 'selection ' + sr.n : 'whole image', 'visual match'].join(' · ');
+  function renderSearches() {
+    q('#mbSearches').innerHTML = imgState.searches.map((sr, i) => `<article class="mb-element mb-search"><div class="mb-element-head"><img class="mb-crop" src="${sr.thumb}" alt=""><div><h4>${sr.n ? 'Selection ' + sr.n : 'Whole image'} · ${escH(SCOPES[sr.scope][0])}</h4><p>${sr.zone ? 'Zone: ' + escH(sr.zone) + ' · ' : ''}${sr.top.length} most similar, best first</p></div></div><div class="mb-strip mb-strip-wide">${sr.top.map(t => { const x = t.x, src = image(x.image), inP = !!project().items[x.id]; return `<div class="mb-match"><button class="mb-match-open" data-open="${escH(x.id)}" title="${escH(x.name)}">${src ? `<img src="${escH(src)}" alt="" loading="lazy">` : '<span class="mb-noimg">◇</span>'}<span>${escH(x.name)}</span><small>${escH((x._group || '') + (x._tsub ? SEP + x._tsub : ''))}</small></button><button class="mb-add${inP ? ' added' : ''}" data-mb-add="${escH(x.id)}" data-mb-search="${i}" aria-label="Add ${escH(x.name)} to project">${inP ? '✓' : '+'}</button></div>`; }).join('')}</div></article>`).join('');
+  }
+  const readFile = f => isImage(f) ? readImage(f) : readPdf(f);
+
   q('#moodboardButton').addEventListener('click', () => { q('#moodboardDialog').showModal(); if (state) render(); });
   q('#closeMoodboard').addEventListener('click', () => q('#moodboardDialog').close());
-  q('#moodboardFile').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (f) readPdf(f); e.target.value = ''; });
+  q('#moodboardFile').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (f) readFile(f); e.target.value = ''; });
   const drop = q('#moodboardDrop');
   drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
-  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) readPdf(f); });
+  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) readFile(f); });
   q('#moodboardExport').addEventListener('click', exportCsv);
   q('#studioImportPdf')?.addEventListener('click', () => {
     if (state) doc.dispatchEvent(new CustomEvent('studio-pdf-import', { detail: state }));
@@ -379,12 +562,18 @@
     if (e.target.value === '__new') { const p = newProject(e.target.dataset.fresh); projects.push(p); projectId = p.id; }
     else projectId = e.target.value;
     save(); if (typeof root.render === 'function') root.render();
-    if (state) render();
+    if (state) render(); else if (imgState) { renderSearches(); pickProject(q('#moodboardProject').dataset.fresh); }
     toast('Moodboard items now go to ' + project().name);
   });
   q('#moodboardJump').addEventListener('change', e => { const t = e.target.value && q('#mb-zone-' + e.target.value); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   q('#moodboardDialog').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b || !state) return;
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.mbSearch && imgState) {
+      const sr = imgState.searches[+b.dataset.mbSearch];
+      if (sr && addToProject(b.dataset.mbAdd, imageNote(sr))) { b.textContent = '✓'; b.classList.add('added'); toast('Added to ' + project().name); }
+      return;
+    }
+    if (!state) return;
     if (b.dataset.mbAdd) {
       const z = state.zones.find(z => String(z.page) === b.dataset.mbZone), el = z && z.elements.find(x => x.number === b.dataset.mbEl);
       if (z && el && addToProject(b.dataset.mbAdd, note(z, el))) { b.textContent = '✓'; b.classList.add('added'); toast('Added to ' + project().name + ' · ' + z.name); }
